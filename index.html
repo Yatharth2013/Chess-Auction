@@ -6,198 +6,312 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chess Auction Arena</title>
 <style>
-:root{--gold:#efbd59;--bg:#090d16;--panel:#141c2c;--muted:#9ba9bf;--green:#39d99b;--red:#ff626d}
+:root{
+ --bg:#080c15;--panel:#131d2d;--panel2:#1b2940;
+ --gold:#efbd59;--muted:#9aaac0;--green:#36d99a;
+ --red:#f15b69;--border:#30415b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-header{height:75px;background:#111827;border-bottom:1px solid #30394a;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:21px;letter-spacing:1px}.logo span{color:var(--gold)}
-.header-right{display:flex;gap:12px;align-items:center}
-.live{color:var(--green);font-size:12px;font-weight:bold}
-button{cursor:pointer;border:0;border-radius:8px;padding:12px 17px;font-weight:bold;transition:.2s}
-button:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-1px)}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+button{border:0;cursor:pointer;border-radius:9px;padding:12px 17px;font-weight:bold;transition:.2s}
+button:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-2px)}
 button:disabled{opacity:.35;cursor:not-allowed}
-.gold{background:var(--gold);color:#17120a}
-.darkbtn{background:#29364b;color:white}
-.redbtn{background:#9d3543;color:white}
-.greenbtn{background:#147a59;color:white}
-main{max-width:1250px;margin:auto;padding:24px 18px}
-.topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.stat{background:var(--panel);border:1px solid #293449;padding:16px;border-radius:12px}
-.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:8px;color:var(--gold)}
-.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
-.panel{background:var(--panel);border:1px solid #293449;border-radius:14px;padding:20px;margin-bottom:18px}
-.section-title{font-size:17px;margin:0 0 18px}
-.auction-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tag{background:#29364b;color:var(--gold);padding:7px 10px;border-radius:20px;font-size:11px}
-.player{text-align:center;padding:15px 5px 24px}
-.player-icon{width:115px;height:115px;border:2px solid var(--gold);border-radius:50%;margin:10px auto 17px;background:linear-gradient(145deg,#354762,#111827);display:grid;place-items:center;font-size:59px;box-shadow:0 0 30px #efbd5920}
-.player-name{font-size:30px;font-weight:900}
-.player-details{color:var(--muted);font-size:13px;margin:10px}
-.rating{color:var(--gold);font-size:13px;font-weight:bold;margin:12px}
-.bid-label{color:var(--muted);font-size:12px;margin-top:23px}
-.bid-price{font-size:43px;color:var(--gold);font-weight:900;margin:7px}
-.bidder{font-size:13px;color:var(--green);min-height:18px}
-.bid-buttons{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.bid-buttons button{min-width:95px}
-.action-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.progress{height:5px;background:#263247;border-radius:5px;overflow:hidden;margin-top:20px}
-.progress div{height:100%;background:var(--gold);width:0;transition:.3s}
-.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.team-card{background:#1b2639;border:1px solid #344258;border-radius:10px;padding:13px;min-width:0}
-.team-card h3{font-size:14px;margin:0 0 10px}
-.team-card ul{list-style:none;padding:0;margin:0}
-.team-card li{font-size:12px;color:#d9e0eb;padding:8px 0;border-top:1px solid #344258;overflow-wrap:anywhere}
-.team-money{font-size:12px;color:var(--gold);margin-bottom:9px}
-.log{height:190px;overflow:auto;font-size:12px;color:#c2ccdb}
-.log div{padding:9px 5px;border-bottom:1px solid #293449}
-.log .important{color:var(--gold)}
-.queue{display:flex;gap:8px;flex-wrap:wrap}
-.queue span{background:#253249;border-radius:7px;padding:8px;font-size:11px;color:#d5deeb}
-.controls{display:flex;gap:9px;flex-wrap:wrap}
-footer{text-align:center;padding:25px;color:#67758c;font-size:11px}
-.overlay{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:10;padding:20px}
+.gold{background:var(--gold);color:#17130b}
+.dark{background:#2a3952;color:white}
+.green{background:#16845e;color:white}
+.red{background:#a73748;color:white}
+header{background:#111a29;border-bottom:1px solid var(--border);padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.headerActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+main{max-width:1200px;margin:auto;padding:25px 17px}
+.screen{display:none}
+.screen.active{display:block}
+.hero{text-align:center;padding:45px 10px 35px}
+.hero-icon{font-size:65px}
+.hero h1{font-size:clamp(34px,7vw,65px);margin:12px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.7}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:850px;margin:25px auto}
+.mode{background:linear-gradient(145deg,#1c2b42,#101827);border:1px solid var(--border);border-radius:17px;padding:25px;text-align:left}
+.mode .number{font-size:42px;color:var(--gold);font-weight:900}
+.mode h2{margin:10px 0}
+.mode p{color:var(--muted);font-size:13px;line-height:1.8}
+.mode button{width:100%;margin-top:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:850px;margin:35px auto}
+.feature{background:var(--panel);padding:17px;border:1px solid var(--border);border-radius:12px;text-align:center}
+.feature b{display:block;margin:8px}
+.feature small{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:19px;margin-bottom:16px}
+.topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:17px}
+.stat{background:var(--panel);border:1px solid var(--border);padding:14px;border-radius:11px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:7px}
+.gamegrid{display:grid;grid-template-columns:1.45fr 1fr;gap:17px}
+.player{text-align:center;padding:15px}
+.playerIcon{width:105px;height:105px;border:2px solid var(--gold);border-radius:50%;margin:10px auto;display:grid;place-items:center;font-size:54px;background:linear-gradient(145deg,#384966,#101725);box-shadow:0 0 30px #efbd5920}
+.playerName{font-size:clamp(23px,4vw,33px);font-weight:900;margin:10px}
+.details{color:var(--muted);font-size:13px;margin:8px}
+.rating{color:var(--gold);font-weight:bold;font-size:13px}
+.tag{display:inline-block;background:#293a54;padding:7px 12px;border-radius:30px;color:var(--gold);font-size:11px;margin:12px}
+.priceLabel{color:var(--muted);font-size:12px;margin-top:15px}
+.price{font-size:43px;color:var(--gold);font-weight:900;margin:5px}
+.bidder{font-size:13px;color:var(--green);min-height:20px}
+.timer{width:86px;height:86px;border-radius:50%;border:5px solid var(--gold);display:grid;place-items:center;font-size:30px;font-weight:900;margin:17px auto}
+.timer.urgent{border-color:var(--red);color:var(--red);animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.07)}}
+.bidButtons,.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:13px}
+.bidButtons button{min-width:80px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{background:#1b2940;padding:13px;border:1px solid var(--border);border-radius:10px;min-width:0}
+.team h3{font-size:14px;margin:0 0 10px}
+.money{font-size:12px;color:var(--gold);margin-bottom:9px}
+.team ul{list-style:none;margin:0;padding:0;max-height:280px;overflow:auto}
+.team li{font-size:12px;padding:9px 0;border-top:1px solid var(--border);color:#d9e2ef;overflow-wrap:anywhere}
+.log{height:160px;overflow:auto;font-size:12px;color:#cbd4e1}
+.log div{padding:8px 4px;border-bottom:1px solid var(--border)}
+.important{color:var(--gold)}
+.queue{display:flex;gap:7px;flex-wrap:wrap}
+.queue span{font-size:11px;background:#263750;padding:8px;border-radius:7px}
+.bar{height:5px;background:#26364e;border-radius:8px;overflow:hidden;margin-top:15px}
+.bar div{height:100%;background:var(--gold);width:0}
+.sectionTitle{font-size:16px;margin:0 0 15px}
+.center{text-align:center}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.resultScore{font-size:40px;color:var(--gold);font-weight:900}
+.resultGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.resultCard{background:#1b2940;border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+footer{text-align:center;color:#718098;font-size:11px;padding:30px}
+.overlay{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:20;padding:15px}
 .overlay.show{display:grid}
-.modal{background:#172236;border:1px solid var(--gold);border-radius:18px;padding:35px;text-align:center;width:min(400px,100%);box-shadow:0 0 60px #000}
-.modal h1{color:var(--gold);font-size:35px}
-.modal p{color:#d1d9e5}
-@media(max-width:750px){.layout{grid-template-columns:1fr}.topstats{grid-template-columns:1fr 1fr}header{height:auto;padding:18px}.player-name{font-size:24px}.teams{grid-template-columns:1fr 1fr}}
+.modal{background:#172338;border:1px solid var(--gold);border-radius:17px;padding:28px;text-align:center;width:min(420px,100%)}
+.modal h1{color:var(--gold)}
+.modal p{color:var(--muted);line-height:1.7}
+@media(max-width:750px){
+ .gamegrid{grid-template-columns:1fr}
+ .mode-grid{grid-template-columns:1fr}
+ .topstats{grid-template-columns:1fr 1fr}
+ .features{grid-template-columns:1fr}
+ header{padding:15px}
+ .teams{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">♟ CHESS <span>AUCTION ARENA</span></div>
- <div class="header-right">
-  <span class="live">● LIVE AUCTION</span>
-  <button class="darkbtn" id="soundBtn" onclick="toggleSound()">🔊 SOUND ON</button>
+ <div class="headerActions">
+  <span style="color:#39d99a;font-size:11px">● ARENA</span>
+  <button class="dark" onclick="toggleSound()" id="soundButton">🔊 SOUND ON</button>
+  <button class="dark" onclick="goHome()">HOME</button>
  </div>
 </header>
 
 <main>
+
+<!-- HOME -->
+<section class="screen active" id="home">
+ <div class="hero">
+  <div class="hero-icon">♟</div>
+  <div class="eyebrow">THE ULTIMATE CHESS AUCTION EXPERIENCE</div>
+  <h1>CHESS <span>AUCTION</span><br>ARENA</h1>
+  <p>Build your dream chess team. Outsmart the AI.<br>Win the auction. Become the champion.</p>
+ </div>
+
+ <h2 class="center">SELECT YOUR GAME MODE</h2>
+ <div class="mode-grid">
+  <div class="mode">
+   <div class="number">05 vs 05</div>
+   <h2>Classic Auction</h2>
+   <p>10 players in the auction pool<br>50 CR team budget<br>10-second bidding timer<br>Build a squad of 5 players</p>
+   <button class="gold" onclick="startGame(5)">ENTER CLASSIC AUCTION →</button>
+  </div>
+  <div class="mode">
+   <div class="number">11 vs 11</div>
+   <h2>Mega Auction</h2>
+   <p>22 players in the auction pool<br>100 CR team budget<br>8-second bidding timer<br>Build a squad of 11 players</p>
+   <button class="gold" onclick="startGame(11)">ENTER MEGA AUCTION →</button>
+  </div>
+ </div>
+
+ <div class="features">
+  <div class="feature"><div>🔨</div><b>Live Auction</b><small>Real-time bidding</small></div>
+  <div class="feature"><div>🤖</div><b>Smart AI</b><small>Compete with AI</small></div>
+  <div class="feature"><div>🔊</div><b>Voice Commentary</b><small>Auctioneer announcements</small></div>
+ </div>
+</section>
+
+<!-- AUCTION -->
+<section class="screen" id="auction">
  <div class="topstats">
-  <div class="stat"><small>YOUR PURSE</small><strong id="myBudget">5000 CR</strong></div>
-  <div class="stat"><small>AI PURSE</small><strong id="aiBudget">5000 CR</strong></div>
+  <div class="stat"><small>YOUR PURSE</small><strong id="myBudget">50 CR</strong></div>
+  <div class="stat"><small>AI PURSE</small><strong id="aiBudget">50 CR</strong></div>
   <div class="stat"><small>PLAYERS SOLD</small><strong id="soldCount">0</strong></div>
   <div class="stat"><small>PLAYERS LEFT</small><strong id="leftCount">10</strong></div>
  </div>
 
- <div class="layout">
+ <div class="panel auctionTop">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+   <b id="modeName">CLASSIC AUCTION</b>
+   <span class="tag" id="roundName">MAIN ROUND</span>
+  </div>
+  <div class="bar"><div id="progress"></div></div>
+ </div>
+
+ <div class="gamegrid">
   <section>
    <div class="panel">
-    <div class="auction-top">
-     <h2 class="section-title">LIVE PLAYER AUCTION</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+     <h2 class="sectionTitle">🔴 LIVE AUCTION</h2>
      <span class="tag" id="playerNumber">PLAYER 01</span>
     </div>
     <div class="player">
-     <div class="player-icon" id="playerIcon">♔</div>
-     <div class="player-name" id="playerName">Magnus Carlsen</div>
-     <div class="player-details" id="playerDetails">Norway • Grandmaster</div>
-     <div class="rating" id="playerRating">ELO RATING: 2840</div>
-     <div class="tag" id="playerCategory">INTERNATIONAL</div>
-     <div class="bid-label">CURRENT HIGHEST BID</div>
-     <div class="bid-price" id="price">100 CR</div>
-     <div class="bidder" id="bidder">No bids yet</div>
-     <div class="bid-buttons">
-      <button class="darkbtn" onclick="bid(100)">+100</button>
-      <button class="darkbtn" onclick="bid(200)">+200</button>
-      <button class="darkbtn" onclick="bid(500)">+500</button>
-      <button class="gold" onclick="bid(1000)">+1000 CR</button>
+     <div class="playerIcon" id="playerIcon">♔</div>
+     <div class="playerName" id="playerName">Magnus Carlsen</div>
+     <div class="details" id="playerDetails">Norway • Grandmaster</div>
+     <div class="rating" id="playerRating">ELO: 2840</div>
+     <div class="tag" id="category">INTERNATIONAL</div>
+     <div class="priceLabel">CURRENT HIGHEST BID</div>
+     <div class="price" id="price">2 CR</div>
+     <div class="bidder" id="bidder">Waiting for bids...</div>
+     <div class="timer" id="timer">10</div>
+     <div class="muted" id="timerText">BIDDING IS OPEN</div>
+     <div class="bidButtons">
+      <button class="dark" onclick="placeBid(.5)">+0.5 CR</button>
+      <button class="dark" onclick="placeBid(1)">+1 CR</button>
+      <button class="gold" onclick="placeBid(2)">+2 CR</button>
+      <button class="gold" onclick="placeBid(5)">+5 CR</button>
      </div>
-     <div class="action-buttons">
-      <button class="gold" onclick="hammer()">🔨 SOLD!</button>
-      <button class="redbtn" onclick="skipPlayer()">SKIP PLAYER</button>
+     <div class="actions">
+      <button class="red" onclick="passPlayer()">PASS PLAYER</button>
+      <button class="dark" onclick="manualEnd()">END BIDDING</button>
      </div>
-     <div class="progress"><div id="progress"></div></div>
     </div>
    </div>
 
    <div class="panel">
-    <h3 class="section-title">📋 UPCOMING PLAYERS</h3>
+    <h3 class="sectionTitle">📋 UPCOMING PLAYERS</h3>
     <div class="queue" id="queue"></div>
    </div>
 
    <div class="panel">
-    <h3 class="section-title">📢 AUCTION COMMENTARY</h3>
+    <h3 class="sectionTitle">🎙 AUCTION COMMENTARY</h3>
     <div class="log" id="log">
      <div>Welcome to Chess Auction Arena!</div>
-     <div>Auctioneer is ready. Let the bidding begin!</div>
     </div>
    </div>
   </section>
 
   <aside>
    <div class="panel">
-    <h3 class="section-title">🏆 TEAM BATTLE</h3>
+    <h3 class="sectionTitle">🏆 TEAM BATTLE</h3>
     <div class="teams">
-     <div class="team-card">
+     <div class="team">
       <h3>👑 YOUR TEAM</h3>
-      <div class="team-money" id="myMoney">5000 CR LEFT</div>
-      <ul id="myTeam"><li>No players yet</li></ul>
+      <div class="money" id="myMoney">50 CR LEFT</div>
+      <ul id="myTeam"><li>Waiting for players</li></ul>
      </div>
-     <div class="team-card">
+     <div class="team">
       <h3>🤖 AI TEAM</h3>
-      <div class="team-money" id="aiMoney">5000 CR LEFT</div>
-      <ul id="aiTeam"><li>No players yet</li></ul>
+      <div class="money" id="aiMoney">50 CR LEFT</div>
+      <ul id="aiTeam"><li>Waiting for players</li></ul>
      </div>
     </div>
    </div>
 
    <div class="panel">
-    <h3 class="section-title">🎮 AUCTION CONTROL</h3>
-    <div class="controls">
-     <button class="darkbtn" onclick="toggleSound()">🔊 Sound</button>
-     <button class="redbtn" onclick="restart()">↻ Restart Auction</button>
-    </div>
-    <p style="font-size:12px;color:#9ba9bf;line-height:1.7">
-     Build your dream chess team. Compete against an intelligent AI bidder. Highest bidder wins the player!
-    </p>
-   </div>
-
-   <div class="panel">
-    <h3 class="section-title">📊 AUCTION RULES</h3>
-    <p style="font-size:12px;color:#aab7ca;line-height:2">
-     • Starting price: 100 CR<br>
-     • Both teams start with 5000 CR<br>
-     • AI competes for players<br>
-     • Highest bidder wins<br>
-     • Unsold players can be skipped<br>
-     • Hammer confirms the sale
-    </p>
+    <h3 class="sectionTitle">📊 GAME INFORMATION</h3>
+    <p class="muted" id="gameInfo">Classic Auction • 5 players per team.</p>
+    <p class="muted">Each team competes for the same player pool. The highest bidder wins the player.</p>
+    <button class="dark" style="width:100%" onclick="goHome()">EXIT AUCTION</button>
    </div>
   </aside>
  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="screen" id="results">
+ <div class="hero">
+  <div style="font-size:65px">🏆</div>
+  <div class="eyebrow">AUCTION COMPLETED</div>
+  <h1 id="winnerTitle">RESULTS</h1>
+  <p>Here is your Chess Auction Arena team report.</p>
+ </div>
+ <div class="resultGrid">
+  <div class="resultCard">
+   <h3>👑 YOUR TEAM</h3>
+   <div class="resultScore" id="myScore">0/100</div>
+   <p class="muted" id="myResult">0 players</p>
+  </div>
+  <div class="resultCard">
+   <h3>🤖 AI TEAM</h3>
+   <div class="resultScore" id="aiScore">0/100</div>
+   <p class="muted" id="aiResult">0 players</p>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:20px">
+  <h2>YOUR FINAL SQUAD</h2>
+  <div class="queue" id="finalTeam"></div>
+ </div>
+ <div class="center">
+  <button class="gold" onclick="goHome()">PLAY AGAIN</button>
+ </div>
+</section>
 </main>
 
-<footer>CHESS AUCTION ARENA • THE ULTIMATE CHESS AUCTION EXPERIENCE</footer>
+<footer>CHESS AUCTION ARENA • PLAY • BID • CONQUER</footer>
 
-<div class="overlay" id="overlay">
+<div class="overlay" id="modal">
  <div class="modal">
-  <div style="font-size:55px">🏆</div>
-  <h1 id="resultTitle">AUCTION OVER</h1>
-  <p id="resultText"></p>
-  <button class="gold" onclick="restart()">PLAY AGAIN</button>
+  <div style="font-size:55px" id="modalIcon">🔨</div>
+  <h1 id="modalTitle">SOLD!</h1>
+  <p id="modalText">Player sold!</p>
+  <button class="gold" onclick="closeModal()">CONTINUE</button>
  </div>
 </div>
 
 <script>
-const players=[
- {name:"Magnus Carlsen",country:"Norway",title:"Grandmaster",rating:2840,icon:"♔",category:"INTERNATIONAL",base:500},
- {name:"Gukesh Dommaraju",country:"India",title:"World Champion",rating:2750,icon:"♚",category:"INDIAN",base:400},
- {name:"Hikaru Nakamura",country:"USA",title:"Grandmaster",rating:2800,icon:"♞",category:"INTERNATIONAL",base:450},
- {name:"Javokhir Sindarov",country:"Uzbekistan",title:"Grandmaster",rating:2700,icon:"♜",category:"INTERNATIONAL",base:300},
- {name:"Fabiano Caruana",country:"USA",title:"Grandmaster",rating:2780,icon:"♝",category:"INTERNATIONAL",base:400},
- {name:"Arjun Erigaisi",country:"India",title:"Grandmaster",rating:2770,icon:"♛",category:"INDIAN",base:350},
- {name:"Alireza Firouzja",country:"France",title:"Grandmaster",rating:2760,icon:"♞",category:"INTERNATIONAL",base:350},
- {name:"R Praggnanandhaa",country:"India",title:"Grandmaster",rating:2750,icon:"♟",category:"INDIAN",base:350},
- {name:"Nodirbek Abdusattorov",country:"Uzbekistan",title:"Grandmaster",rating:2750,icon:"♜",category:"INTERNATIONAL",base:350},
- {name:"Vidit Gujrathi",country:"India",title:"Grandmaster",rating:2700,icon:"♝",category:"INDIAN",base:300}
-];
+const allPlayers=[
+["Magnus Carlsen","Norway",2840,"♔","International",3.5],
+["Gukesh Dommaraju","India",2750,"♚","Indian",3],
+["Hikaru Nakamura","USA",2800,"♞","International",3],
+["Javokhir Sindarov","Uzbekistan",2700,"♜","International",2],
+["Fabiano Caruana","USA",2780,"♝","International",3],
+["Arjun Erigaisi","India",2770,"♛","Indian",2.5],
+["Alireza Firouzja","France",2760,"♞","International",2.5],
+["R Praggnanandhaa","India",2750,"♟","Indian",2.5],
+["Nodirbek Abdusattorov","Uzbekistan",2750,"♜","International",2.5],
+["Vidit Gujrathi","India",2700,"♝","Indian",2],
+["Levon Aronian","USA",2730,"♔","International",2.5],
+["Wesley So","USA",2740,"♚","International",2.5],
+["Anish Giri","Netherlands",2730,"♞","International",2],
+["Wei Yi","China",2750,"♜","International",2.5],
+["Maxime Vachier-Lagrave","France",2730,"♝","International",2],
+["D Gukesh","India",2750,"♛","Indian",2.5],
+["R Vaishali","India",2470,"♟","Indian",1.5],
+["Nihal Sarin","India",2690,"♞","Indian",2],
+["Sam Shankland","USA",2690,"♜","International",1.5],
+["Parham Maghsoodloo","Iran",2700,"♝","International",2],
+["Pentala Harikrishna","India",2660,"♛","Indian",1.5],
+["Raunak Sadhwani","India",2630,"♔","Indian",1.5],
+["Hans Niemann","USA",2700,"♚","International",2],
+["David Anton","Spain",2670,"♞","International",1.5],
+["Aravindh Chithambaram","India",2700,"♜","Indian",2]
+].map(x=>({name:x[0],country:x[1],rating:x[2],icon:x[3],category:x[4],base:x[5]}));
 
-let index=0,myBudget=5000,aiBudget=5000;
-let currentBid=100,bidder="",myTeam=[],aiTeam=[],sold=0;
-let sound=true,locked=false,finished=false;
-let audio=null,aiTimer=null;
+let mode=5,budget=50,myBudget=50,aiBudget=50;
+let pool=[],unsold=[],myTeam=[],aiTeam=[];
+let index=0,round=1,currentBid=0,bidder="";
+let timer=10,timeLeft=10;
+let timerHandle=null,aiHandle=null,locked=false,finished=false;
+let sound=true,audio=null,auctionToken=0;
 
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
 function initAudio(){
  if(!audio){
   const C=window.AudioContext||window.webkitAudioContext;
@@ -205,151 +319,270 @@ function initAudio(){
  }
  if(audio&&audio.state==="suspended")audio.resume();
 }
-function tone(freq,duration=.15,type="sine",volume=.07){
+function tone(freq,duration=.15,type="sine",vol=.06){
  if(!sound)return;
- initAudio();
- if(!audio)return;
- const osc=audio.createOscillator();
- const gain=audio.createGain();
- osc.type=type;osc.frequency.value=freq;
- gain.gain.setValueAtTime(volume,audio.currentTime);
- gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
- osc.connect(gain);gain.connect(audio.destination);
- osc.start();osc.stop(audio.currentTime+duration);
+ initAudio();if(!audio)return;
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(vol,audio.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+ o.connect(g);g.connect(audio.destination);
+ o.start();o.stop(audio.currentTime+duration);
 }
-function playSound(type){
+function effect(name){
  if(!sound)return;
- if(type==="bid"){tone(650,.13);setTimeout(()=>tone(850,.13),100)}
- if(type==="ai"){tone(420,.18,"triangle")}
- if(type==="hammer"){tone(180,.35,"square",.1);setTimeout(()=>tone(100,.4,"square",.1),150)}
- if(type==="sold"){[523,659,784].forEach((n,i)=>setTimeout(()=>tone(n,.3),i*170))}
- if(type==="skip")tone(300,.15);
- if(type==="welcome"){tone(523,.18);setTimeout(()=>tone(659,.18),180)}
+ if(name==="bid"){tone(680,.13);setTimeout(()=>tone(880,.14),90)}
+ if(name==="ai"){tone(420,.17,"triangle")}
+ if(name==="hammer"){tone(170,.35,"square",.09);setTimeout(()=>tone(105,.4,"square",.09),180)}
+ if(name==="sold"){[523,659,784].forEach((n,i)=>setTimeout(()=>tone(n,.3),i*170))}
+ if(name==="tick")tone(850,.07,"sine",.035);
+ if(name==="error")tone(180,.25,"square");
+ if(name==="start"){tone(523,.2);setTimeout(()=>tone(659,.2),150);setTimeout(()=>tone(784,.25),300)}
+}
+function speak(text){
+ if(!sound||!("speechSynthesis" in window))return;
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.rate=.94;u.pitch=1;u.volume=.85;
+ window.speechSynthesis.speak(u);
+}
+function say(text){
+ log("🎙 "+text,true);
+ speak(text);
 }
 function toggleSound(){
  sound=!sound;
- document.getElementById("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";
- if(sound){initAudio();playSound("welcome")}
+ document.getElementById("soundButton").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";
+ if(sound){initAudio();effect("start")}
 }
-function log(msg,important=false){
+function log(text,important=false){
  const box=document.getElementById("log");
- const div=document.createElement("div");
- div.textContent=msg;
- if(important)div.className="important";
- box.prepend(div);
+ const d=document.createElement("div");
+ d.textContent=text;
+ if(important)d.className="important";
+ box.prepend(d);
 }
-function p(){return players[index]}
+function money(n){return Number(n.toFixed(1))+" CR"}
+function current(){return pool[index]}
+function clearClocks(){
+ clearInterval(timerHandle);
+ clearTimeout(aiHandle);
+ timerHandle=null;aiHandle=null;
+}
+function startGame(size){
+ initAudio();
+ mode=size;
+ budget=size===5?50:100;
+ timer=size===5?10:8;
+ myBudget=budget;aiBudget=budget;
+ pool=allPlayers.slice(0,size===5?10:22).map(p=>({...p}));
+ unsold=[];myTeam=[];aiTeam=[];
+ index=0;round=1;currentBid=0;bidder="";
+ locked=false;finished=false;auctionToken++;
+ document.getElementById("log").innerHTML="";
+ document.getElementById("modeName").textContent=size===5?"CLASSIC AUCTION 5 vs 5":"MEGA AUCTION 11 vs 11";
+ document.getElementById("gameInfo").textContent=size+" players per team. Starting budget: "+budget+" CR.";
+ document.getElementById("roundName").textContent="MAIN ROUND";
+ showScreen("auction");
+ effect("start");
+ say("Welcome to Chess Auction Arena! Let the auction begin!");
+ nextPlayer();
+}
+function nextPlayer(){
+ clearClocks();
+ locked=false;
+ if(index>=pool.length){
+  if(round===1&&unsold.length){
+   round=2;
+   pool=unsold;
+   unsold=[];
+   index=0;
+   document.getElementById("roundName").textContent="UNSOLD PLAYER ROUND";
+   say("The first round is complete. Welcome to the unsold player round!");
+  }else{
+   finishGame();return;
+  }
+ }
+ currentBid=current().base;
+ bidder="";
+ timeLeft=timer;
+ update();
+ say("Now up for auction: "+current().name+". Base price "+money(currentBid)+".");
+ startClock();
+}
 function update(){
  if(finished)return;
- if(index>=players.length){finish();return}
- const player=p();
- document.getElementById("playerName").textContent=player.name;
- document.getElementById("playerDetails").textContent=player.country+" • "+player.title;
- document.getElementById("playerRating").textContent="ELO RATING: "+player.rating;
- document.getElementById("playerIcon").textContent=player.icon;
- document.getElementById("playerCategory").textContent=player.category;
- document.getElementById("playerNumber").textContent="PLAYER "+String(index+1).padStart(2,"0");
- document.getElementById("price").textContent=currentBid+" CR";
- document.getElementById("bidder").textContent=bidder?"HIGHEST BIDDER: "+bidder:"Waiting for first bid...";
- document.getElementById("myBudget").textContent=myBudget+" CR";
- document.getElementById("aiBudget").textContent=aiBudget+" CR";
- document.getElementById("soldCount").textContent=sold;
- document.getElementById("leftCount").textContent=players.length-index;
- document.getElementById("myMoney").textContent=myBudget+" CR LEFT";
- document.getElementById("aiMoney").textContent=aiBudget+" CR LEFT";
- document.getElementById("myTeam").innerHTML=myTeam.length?myTeam.map(x=>`<li>${x.name}<br><span style="color:#efbd59">${x.price} CR</span></li>`).join(""):"<li>No players yet</li>";
- document.getElementById("aiTeam").innerHTML=aiTeam.length?aiTeam.map(x=>`<li>${x.name}<br><span style="color:#efbd59">${x.price} CR</span></li>`).join(""):"<li>No players yet</li>";
- document.getElementById("progress").style.width=(index/players.length*100)+"%";
- document.getElementById("queue").innerHTML=players.slice(index+1).map((x,i)=>`<span>${x.icon} ${x.name}</span>`).join("")||"<span>All players auctioned</span>";
+ if(!current())return;
+ const p=current();
+ document.getElementById("playerName").textContent=p.name;
+ document.getElementById("playerDetails").textContent=p.country+" • Grandmaster";
+ document.getElementById("playerRating").textContent="ELO RATING: "+p.rating;
+ document.getElementById("playerIcon").textContent=p.icon;
+ document.getElementById("category").textContent=p.category.toUpperCase();
+ document.getElementById("playerNumber").textContent="PLAYER "+(index+1);
+ document.getElementById("price").textContent=money(currentBid);
+ document.getElementById("bidder").textContent=bidder?"HIGHEST BIDDER: "+bidder:"No bids yet";
+ document.getElementById("timer").textContent=timeLeft;
+ document.getElementById("timer").classList.toggle("urgent",timeLeft<=3);
+ document.getElementById("myBudget").textContent=money(myBudget);
+ document.getElementById("aiBudget").textContent=money(aiBudget);
+ document.getElementById("myMoney").textContent=money(myBudget)+" LEFT";
+ document.getElementById("aiMoney").textContent=money(aiBudget)+" LEFT";
+ document.getElementById("soldCount").textContent=myTeam.length+aiTeam.length;
+ document.getElementById("leftCount").textContent=pool.length-index;
+ document.getElementById("progress").style.width=(index/Math.max(pool.length,1)*100)+"%";
+ document.getElementById("myTeam").innerHTML=myTeam.length?myTeam.map(p=>`<li>${p.name}<br><span style="color:#efbd59">${money(p.price)}</span></li>`).join(""):"<li>No players yet</li>";
+ document.getElementById("aiTeam").innerHTML=aiTeam.length?aiTeam.map(p=>`<li>${p.name}<br><span style="color:#efbd59">${money(p.price)}</span></li>`).join(""):"<li>No players yet</li>";
+ document.getElementById("queue").innerHTML=pool.slice(index+1).map(p=>`<span>${p.icon} ${p.name}</span>`).join("")||"<span>End of round</span>";
 }
-function bid(amount){
+function startClock(){
+ clearInterval(timerHandle);
+ const token=auctionToken;
+ timerHandle=setInterval(()=>{
+  if(token!==auctionToken||locked||finished)return;
+  timeLeft--;
+  document.getElementById("timer").textContent=timeLeft;
+  document.getElementById("timer").classList.toggle("urgent",timeLeft<=3);
+  if(timeLeft<=3&&timeLeft>0)effect("tick");
+  if(timeLeft<=0){
+   clearInterval(timerHandle);
+   resolveAuction();
+  }
+ },1000);
+}
+function resetClock(){
+ timeLeft=timer;
+ update();
+ startClock();
+}
+function placeBid(amount){
  if(locked||finished)return;
  initAudio();
- if(bidder==="Your Team"){log("You already hold the highest bid!");return}
- if(currentBid+amount>myBudget){log("Not enough CR in your purse!");tone(180,.2);return}
- currentBid+=amount;
+ if(bidder==="Your Team"){
+  log("You already have the highest bid!");
+  effect("error");return;
+ }
+ const next=Number((currentBid+amount).toFixed(1));
+ if(next>myBudget||myTeam.length>=mode){
+  log("Insufficient budget or squad is full!");
+  effect("error");return;
+ }
+ currentBid=next;
  bidder="Your Team";
- playSound("bid");
- log("🔔 Your Team bids "+currentBid+" CR for "+p().name,true);
- update();
+ effect("bid");
+ say("A bid from Your Team! "+money(currentBid)+"!");
+ resetClock();
  scheduleAI();
 }
 function scheduleAI(){
- clearTimeout(aiTimer);
+ clearTimeout(aiHandle);
  if(locked||finished||bidder!=="Your Team")return;
- aiTimer=setTimeout(aiTurn,1200+Math.random()*1300);
+ const token=auctionToken;
+ aiHandle=setTimeout(()=>{
+  if(token!==auctionToken||locked||finished||bidder!=="Your Team")return;
+  aiTurn();
+ },900+Math.random()*1100);
 }
 function aiTurn(){
  if(locked||finished||bidder!=="Your Team")return;
- const player=p();
- const strength=Math.max(.65,(player.rating-2400)/400);
- const ceiling=Math.min(aiBudget,Math.floor(player.base*strength*3.3));
- const increase=(Math.floor(Math.random()*3)+1)*100;
- if(currentBid+increase<=ceiling && Math.random()<.72){
-  currentBid+=increase;
-  bidder="AI Team";
-  playSound("ai");
-  log("🤖 AI TEAM bids "+currentBid+" CR for "+player.name,true);
+ const p=current();
+ const ratingFactor=Math.max(.55,(p.rating-2400)/400);
+ const ceiling=Math.min(aiBudget,Number((p.base*ratingFactor*2.8).toFixed(1)));
+ const increment=[.5,1,1.5,2][Math.floor(Math.random()*4)];
+ const next=Number((currentBid+increment).toFixed(1));
+ if(next<=ceiling&&next<=aiBudget&&aiTeam.length<mode&&Math.random()<.76){
+  currentBid=next;bidder="AI Team";
+  effect("ai");
+  say("AI Team bids "+money(currentBid)+"!");
+  resetClock();
  }else{
-  log("🤖 AI TEAM PASSES! Your Team holds the highest bid.",true);
-  playSound("skip");
+  log("🤖 AI Team passes. Your Team holds the highest bid!",true);
  }
- update();
 }
-function hammer(){
+function passPlayer(){
  if(locked||finished)return;
- initAudio();
+ clearClocks();
+ log("You passed on "+current().name+".");
+ if(bidder==="Your Team"){
+  bidder="";
+  say("Your Team has withdrawn from bidding.");
+ }
+ resolveAuction(true);
+}
+function manualEnd(){
+ if(locked||finished)return;
+ clearClocks();
+ resolveAuction();
+}
+function resolveAuction(fromPass=false){
+ if(locked||finished)return;
  locked=true;
- clearTimeout(aiTimer);
- playSound("hammer");
- log("🔨 AUCTIONEER: GOING ONCE... GOING TWICE... SOLD!",true);
+ clearClocks();
+ const p=current();
+ const winner=bidder;
+ effect("hammer");
+ say("Going once! Going twice! Sold!");
  setTimeout(()=>{
-  if(bidder==="Your Team"){
-   myBudget-=currentBid;
-   myTeam.push({...p(),price:currentBid});
-   log("🏆 SOLD TO YOUR TEAM: "+p().name+" for "+currentBid+" CR!",true);
-  }else if(bidder==="AI Team"){
-   aiBudget-=currentBid;
-   aiTeam.push({...p(),price:currentBid});
-   log("🤖 SOLD TO AI TEAM: "+p().name+" for "+currentBid+" CR!",true);
+  if(winner==="Your Team"){
+   myBudget=Number((myBudget-currentBid).toFixed(1));
+   myTeam.push({...p,price:currentBid});
+   showModal("🏆","SOLD TO YOUR TEAM!",p.name+" sold for "+money(currentBid)+"!");
+   say("Congratulations! "+p.name+" joins Your Team!");
+   effect("sold");
+  }else if(winner==="AI Team"){
+   aiBudget=Number((aiBudget-currentBid).toFixed(1));
+   aiTeam.push({...p,price:currentBid});
+   showModal("🤖","SOLD TO AI TEAM!",p.name+" sold for "+money(currentBid)+"!");
+   say(p.name+" joins AI Team!");
+   effect("sold");
   }else{
-   log("UNSOLD: "+p().name+" received no bids.",true);
+   unsold.push(p);
+   showModal("📋","UNSOLD!",p.name+" will return in the unsold round.");
+   say(p.name+" goes unsold!");
   }
-  if(bidder)sold++;
-  playSound("sold");
   index++;
-  currentBid=100;bidder="";
-  locked=false;
   update();
  },850);
 }
-function skipPlayer(){
- if(locked||finished)return;
- clearTimeout(aiTimer);
- log("⏭ "+p().name+" was skipped.",true);
- playSound("skip");
- index++;currentBid=100;bidder="";
- update();
+function showModal(icon,title,text){
+ document.getElementById("modalIcon").textContent=icon;
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalText").textContent=text;
+ document.getElementById("modal").classList.add("show");
 }
-function finish(){
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+ if(!finished)nextPlayer();
+}
+function finishGame(){
+ clearClocks();
  finished=true;
- clearTimeout(aiTimer);
- const winner=myTeam.length>aiTeam.length?"YOUR TEAM WINS!":myTeam.length<aiTeam.length?"AI TEAM WINS!":"IT'S A DRAW!";
- document.getElementById("resultTitle").textContent=winner;
- document.getElementById("resultText").textContent=
- "Your Team: "+myTeam.length+" players | AI Team: "+aiTeam.length+" players. Auction completed!";
- document.getElementById("overlay").classList.add("show");
- log("🏁 AUCTION COMPLETED! "+winner,true);
+ const myScore=scoreTeam(myTeam);
+ const aiScore=scoreTeam(aiTeam);
+ let winner=myScore>aiScore?"YOUR TEAM WINS!":myScore<aiScore?"AI TEAM WINS!":"IT'S A DRAW!";
+ document.getElementById("winnerTitle").textContent=winner;
+ document.getElementById("myScore").textContent=myScore+"/100";
+ document.getElementById("aiScore").textContent=aiScore+"/100";
+ document.getElementById("myResult").textContent=myTeam.length+" players • "+money(budget-myBudget)+" spent";
+ document.getElementById("aiResult").textContent=aiTeam.length+" players • "+money(budget-aiBudget)+" spent";
+ document.getElementById("finalTeam").innerHTML=myTeam.map(p=>`<span>${p.icon} ${p.name} · ${money(p.price)}</span>`).join("")||"<span>No players purchased</span>";
+ showScreen("results");
+ effect("sold");
+ say("The auction is complete! "+winner);
 }
-function restart(){
- clearTimeout(aiTimer);
- index=0;myBudget=5000;aiBudget=5000;currentBid=100;
- bidder="";myTeam=[];aiTeam=[];sold=0;locked=false;finished=false;
- document.getElementById("overlay").classList.remove("show");
- document.getElementById("log").innerHTML="<div>New auction started!</div>";
- update();
+function scoreTeam(team){
+ if(!team.length)return 0;
+ const avg=team.reduce((a,p)=>a+p.rating,0)/team.length;
+ const completion=team.length/mode;
+ return Math.min(100,Math.round((avg-2300)/5.4*completion));
 }
-update();
+function goHome(){
+ clearClocks();
+ auctionToken++;
+ window.speechSynthesis?.cancel();
+ document.getElementById("modal").classList.remove("show");
+ showScreen("home");
+}
 </script>
 </body>
 </html>
