@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess Auction Arena</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d16;color:#f5f6fa;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 6%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #252c3b;
+ background:#101625;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:#e9b44c}
+.status{color:#54d6a0;font-size:12px}
+main{max-width:1150px;margin:auto;padding:25px 18px}
+h2{font-size:20px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.panel{
+ background:#121a2a;border:1px solid #293449;
+ border-radius:15px;padding:22px;margin-bottom:18px;
+}
+.player{text-align:center;padding:25px 10px}
+.avatar{
+ width:100px;height:100px;border-radius:50%;
+ display:grid;place-items:center;font-size:48px;
+ background:#26344a;margin:0 auto 15px;
+ border:2px solid #e9b44c;
+}
+.name{font-size:27px;font-weight:800}
+.meta{color:#9ba9bf;margin-top:9px}
+.price{font-size:36px;color:#e9b44c;font-weight:900;margin:20px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{
+ border:0;padding:13px 19px;border-radius:9px;
+ font-weight:800;cursor:pointer;font-size:14px;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:#e9b44c;color:#151515}
+.secondary{background:#29364c;color:white}
+.danger{background:#a93b48;color:white}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#1b2639;padding:15px;border-radius:10px}
+.stat small{color:#9ba9bf}
+.stat strong{display:block;font-size:22px;margin-top:7px}
+.team{margin-top:12px}
+.team li{padding:10px;border-bottom:1px solid #293449;color:#dce2ed}
+.team ul{padding-left:18px}
+.log{height:160px;overflow:auto;color:#aab7ca;font-size:13px}
+.log div{padding:6px;border-bottom:1px solid #293449}
+footer{text-align:center;color:#68758b;padding:25px;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}header{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">♟ CHESS <span>AUCTION ARENA</span></div>
+ <div class="status">● AUCTION LIVE</div>
+</header>
+
+<main>
+ <h2>Welcome to the Arena</h2>
+ <div class="grid">
+  <section>
+   <div class="panel player">
+    <div class="meta">CURRENT PLAYER ON AUCTION</div>
+    <div class="avatar" id="avatar">♟</div>
+    <div class="name" id="playerName">Magnus Carlsen</div>
+    <div class="meta" id="playerInfo">Norway • World Champion</div>
+    <div class="meta">Current bid</div>
+    <div class="price" id="price">100 CR</div>
+    <div class="meta" id="bidder">No bids yet</div>
+    <br>
+    <div class="btns">
+     <button class="secondary" onclick="bid(100)">+100 CR</button>
+     <button class="secondary" onclick="bid(500)">+500 CR</button>
+     <button class="primary" id="bidButton" onclick="placeBid()">PLACE BID</button>
+    </div>
+    <br>
+    <div class="btns">
+     <button class="primary" onclick="sell()">HAMMER SOLD</button>
+     <button class="danger" onclick="skip()">SKIP PLAYER</button>
+    </div>
+   </div>
+
+   <div class="panel">
+    <h2>Live Auction Activity</h2>
+    <div class="log" id="log">
+     <div>Auction Arena is ready!</div>
+    </div>
+   </div>
+  </section>
+
+  <section>
+   <div class="panel">
+    <h2>Team Dashboard</h2>
+    <div class="stats">
+     <div class="stat"><small>Your Budget</small><strong id="myBudget">5000 CR</strong></div>
+     <div class="stat"><small>AI Budget</small><strong id="aiBudget">5000 CR</strong></div>
+     <div class="stat"><small>Your Players</small><strong id="myCount">0</strong></div>
+     <div class="stat"><small>AI Players</small><strong id="aiCount">0</strong></div>
+    </div>
+   </div>
+
+   <div class="panel team">
+    <h2>👑 Your Team</h2>
+    <ul id="myTeam"><li>No players purchased yet.</li></ul>
+   </div>
+
+   <div class="panel team">
+    <h2>🤖 AI Team</h2>
+    <ul id="aiTeam"><li>Waiting for purchases.</li></ul>
+   </div>
+  </section>
+ </div>
+ <div class="panel">
+  <h2>How to play</h2>
+  <p class="meta">Compete against the AI to build your dream chess team. Increase bids, manage your CR budget and win players at auction.</p>
+  <button class="secondary" onclick="restart()">RESTART AUCTION</button>
+ </div>
+</main>
+<footer>CHESS AUCTION ARENA • Built for chess lovers</footer>
+
+<script>
+const players=[
+ {name:"Magnus Carlsen",country:"Norway",title:"World No. 1",rating:2840,emoji:"♔",base:500},
+ {name:"Gukesh Dommaraju",country:"India",title:"World Champion",rating:2750,emoji:"♟",base:400},
+ {name:"Hikaru Nakamura",country:"USA",title:"Grandmaster",rating:2800,emoji:"♞",base:450},
+ {name:"Javokhir Sindarov",country:"Uzbekistan",title:"Grandmaster",rating:2700,emoji:"♜",base:300},
+ {name:"Fabiano Caruana",country:"USA",title:"Grandmaster",rating:2780,emoji:"♝",base:350},
+ {name:"Arjun Erigaisi",country:"India",title:"Grandmaster",rating:2770,emoji:"♛",base:350},
+ {name:"Alireza Firouzja",country:"France",title:"Grandmaster",rating:2760,emoji:"♞",base:350},
+ {name:"R Praggnanandhaa",country:"India",title:"Grandmaster",rating:2750,emoji:"♟",base:350}
+];
+
+let index=0;
+let currentBid=0;
+let bidder="";
+let myBudget=5000,aiBudget=5000;
+let myTeam=[],aiTeam=[];
+let locked=false;
+let auctionEnded=false;
+
+function log(message){
+ const box=document.getElementById("log");
+ const item=document.createElement("div");
+ item.textContent=message;
+ box.prepend(item);
+}
+function current(){return players[index]}
+function render(){
+ if(index>=players.length){finish();return}
+ const p=current();
+ document.getElementById("playerName").textContent=p.name;
+ document.getElementById("playerInfo").textContent=
+ `${p.country} • ${p.title} • ${p.rating} ELO`;
+ document.getElementById("avatar").textContent=p.emoji;
+ document.getElementById("price").textContent=currentBid+" CR";
+ document.getElementById("bidder").textContent=
+ bidder ? "Highest bidder: "+bidder : "No bids yet";
+ document.getElementById("myBudget").textContent=myBudget+" CR";
+ document.getElementById("aiBudget").textContent=aiBudget+" CR";
+ document.getElementById("myCount").textContent=myTeam.length;
+ document.getElementById("aiCount").textContent=aiTeam.length;
+ document.getElementById("myTeam").innerHTML=
+ myTeam.length?myTeam.map(p=>`<li>${p.name} • ${p.price} CR</li>`).join(""):"<li>No players purchased yet.</li>";
+ document.getElementById("aiTeam").innerHTML=
+ aiTeam.length?aiTeam.map(p=>`<li>${p.name} • ${p.price} CR</li>`).join(""):"<li>Waiting for purchases.</li>";
+ document.getElementById("bidButton").disabled=locked||auctionEnded||myBudget<currentBid+100;
+}
+function bid(amount){
+ if(locked||auctionEnded)return;
+ const next=currentBid+amount;
+ if(next>myBudget){log("Not enough CR in your budget!");return}
+ currentBid=next;
+ bidder="Your Team";
+ log("You bid "+currentBid+" CR for "+current().name);
+ render();
+}
+function placeBid(){bid(100)}
+function aiTurn(){
+ if(locked||auctionEnded||bidder==="AI Team")return;
+ const p=current();
+ const maximum=Math.min(aiBudget,p.base*3);
+ if(currentBid+100<=maximum && Math.random()<0.65){
+  currentBid+=100+Math.floor(Math.random()*4)*100;
+  if(currentBid>maximum||currentBid>aiBudget){
+   currentBid-=100+Math.floor(Math.random()*4)*100;
+   log("AI decided not to bid.");
+  }else{
+   bidder="AI Team";
+   log("AI bids "+currentBid+" CR for "+p.name);
+  }
+ }else log("AI passed on this bid.");
+ render();
+}
+function sell(){
+ if(locked||auctionEnded)return;
+ locked=true;
+ if(bidder==="Your Team"){
+  myBudget-=currentBid;
+  myTeam.push({...current(),price:currentBid});
+  log("SOLD! "+current().name+" joins Your Team for "+currentBid+" CR.");
+ }else if(bidder==="AI Team"){
+  aiBudget-=currentBid;
+  aiTeam.push({...current(),price:currentBid});
+  log("SOLD! "+current().name+" joins AI Team for "+currentBid+" CR.");
+ }else log(current().name+" went unsold.");
+ index++;
+ currentBid=0;bidder="";
+ setTimeout(()=>{locked=false;render()},500);
+}
+function skip(){
+ if(locked||auctionEnded)return;
+ log(current().name+" was skipped.");
+ index++;currentBid=0;bidder="";render();
+}
+function finish(){
+ auctionEnded=true;
+ document.getElementById("playerName").textContent="AUCTION COMPLETED";
+ document.getElementById("playerInfo").textContent="All players have been auctioned.";
+ document.getElementById("avatar").textContent="🏆";
+ document.getElementById("price").textContent="GAME OVER";
+ document.getElementById("bidder").textContent="Your team: "+myTeam.length+" players | AI: "+aiTeam.length;
+ document.getElementById("bidButton").disabled=true;
+ log("Auction completed! Restart to play again.");
+}
+function restart(){
+ index=0;currentBid=0;bidder="";
+ myBudget=5000;aiBudget=5000;
+ myTeam=[];aiTeam=[];locked=false;auctionEnded=false;
+ document.getElementById("log").innerHTML="<div>New auction started!</div>";
+ render();
+}
+render();
+
+// AI reacts after a player places a bid.
+document.getElementById("bidButton").addEventListener("click",()=>{
+ if(!locked&&!auctionEnded)setTimeout(aiTurn,900);
+});
+</script>
+</body>
+</html>
