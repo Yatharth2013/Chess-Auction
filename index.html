@@ -3,605 +3,584 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chess Auction Arena</title>
 <style>
-:root{
---bg:#080d17;--panel:#131d2d;--panel2:#1d2b42;
---gold:#efbd59;--muted:#9baac0;--green:#36d99a;
---red:#f15b69;--border:#30415b;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080b12;--panel:#111827;--panel2:#172033;--line:#26334a;
+  --gold:#f5bd4f;--green:#38d99b;--red:#ff647c;--muted:#91a0b8;
+  --white:#f4f7ff;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-button,select,input{font:inherit}
-button{border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer}
-button:hover:not(:disabled){filter:brightness(1.15)}
-button:disabled{opacity:.4;cursor:not-allowed}
-.gold{background:var(--gold);color:#17130b}
-.dark{background:#293950;color:white}
-.green{background:#16845e;color:white}
-.red{background:#a73748;color:white}
-header{background:#111a29;border-bottom:1px solid var(--border);padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:900;font-size:20px;letter-spacing:1px}
+body{margin:0;background:radial-gradient(ellipse at top,#18243a 0%,#080b12 55%);
+ color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;
+ justify-content:space-between;padding:0 5%;background:#080b12d9;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--gold)}
-.headerRight{display:flex;gap:8px;align-items:center}
-main{max-width:1150px;margin:auto;padding:22px 17px}
-.screen{display:none}
-.screen.active{display:block}
-.hero{text-align:center;padding:35px 10px}
-.heroIcon{font-size:65px}
-.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:3px}
-.hero h1{font-size:clamp(35px,7vw,64px);margin:12px 0}
-.hero h1 span{color:var(--gold)}
-.muted{color:var(--muted);font-size:13px;line-height:1.7}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
-.sectionTitle{font-size:16px;margin:0 0 16px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:850px;margin:20px auto}
-.mode{background:linear-gradient(140deg,#20314b,#111b2b);border:1px solid var(--border);border-radius:15px;padding:23px}
-.mode .big{font-size:39px;font-weight:900;color:var(--gold)}
-.mode h2{margin:8px 0}
-.mode button{width:100%;margin-top:12px}
-.settings{max-width:850px;margin:auto}
-.field{margin:13px 0}
-.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
-select,input{width:100%;background:#1d2b40;color:white;border:1px solid #40516b;padding:13px;border-radius:9px;outline:none}
-select:focus,input:focus{border-color:var(--gold)}
-.startRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.startRow button{flex:1}
-.featureGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px auto;max-width:850px}
-.feature{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:11px;text-align:center}
-.feature b{display:block;margin:8px}
-.feature small{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.stat{background:var(--panel);border:1px solid var(--border);padding:14px;border-radius:10px}
-.stat small{color:var(--muted);font-size:11px}
-.stat strong{display:block;color:var(--gold);font-size:21px;margin-top:7px}
-.gameGrid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
-.player{text-align:center;padding:15px 5px}
-.playerIcon{width:105px;height:105px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(145deg,#394b69,#111a29);display:grid;place-items:center;font-size:55px;margin:12px auto}
-.playerName{font-size:29px;font-weight:900}
-.playerInfo{color:var(--muted);font-size:13px;margin:9px}
-.rating{color:var(--gold);font-weight:bold;font-size:13px}
-.tag{display:inline-block;padding:7px 12px;background:#293950;color:var(--gold);border-radius:30px;font-size:11px;margin:12px}
-.basePrice{font-size:12px;color:var(--muted);margin-top:18px}
-.price{font-size:34px;color:var(--gold);font-weight:900;margin:7px}
-.bidInput{max-width:210px;margin:15px auto}
-.bidChoices{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px}
-.bidChoices button{font-size:12px;padding:10px}
-.submit{width:min(300px,100%);font-size:16px;margin-top:10px}
-.hiddenStatus{color:var(--green);font-size:12px;margin:15px}
-.teamGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.team{background:#1b2940;border:1px solid var(--border);padding:13px;border-radius:10px;min-width:0}
-.team h3{font-size:14px;margin:0 0 10px}
-.teamMoney{font-size:12px;color:var(--gold);margin-bottom:10px}
-.team ul{list-style:none;padding:0;margin:0;max-height:250px;overflow:auto}
-.team li{font-size:12px;border-top:1px solid var(--border);padding:9px 0;overflow-wrap:anywhere}
-.log{height:145px;overflow:auto;font-size:12px;color:#c6d1e1}
-.log div{padding:8px 3px;border-bottom:1px solid var(--border)}
-.important{color:var(--gold)}
-.queue{display:flex;flex-wrap:wrap;gap:7px}
-.queue span{background:#293950;padding:8px;border-radius:7px;font-size:11px}
-.bar{height:5px;background:#293950;border-radius:10px;overflow:hidden;margin-top:15px}
-.bar div{height:100%;background:var(--gold);width:0}
-.resultGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.resultCard{background:#1b2940;border:1px solid var(--border);padding:20px;border-radius:13px;text-align:center}
-.score{font-size:42px;color:var(--gold);font-weight:900}
-.center{text-align:center}
-.overlay{position:fixed;inset:0;background:#000d;display:none;place-items:center;padding:15px;z-index:10}
-.overlay.show{display:grid}
-.modal{background:#18253a;border:1px solid var(--gold);border-radius:16px;padding:28px;text-align:center;width:min(390px,100%)}
-.modal h2{color:var(--gold)}
-.modal p{color:var(--muted);line-height:1.7}
-footer{text-align:center;color:#718098;font-size:11px;padding:25px}
-@media(max-width:720px){
- .gameGrid{grid-template-columns:1fr}
- .modes{grid-template-columns:1fr}
- .stats{grid-template-columns:1fr 1fr}
- .featureGrid{grid-template-columns:1fr}
- header{padding:14px}
- .playerName{font-size:23px}
-}
+.status{font-size:12px;color:var(--green);display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+main{max-width:1150px;margin:35px auto;padding:0 18px}
+h1{font-size:clamp(30px,5vw,52px);margin:0 0 10px;letter-spacing:-2px}
+.gold{color:var(--gold)}
+.subtitle{color:var(--muted);line-height:1.6}
+.panel{background:linear-gradient(145deg,#151f31,#0f1726);border:1px solid var(--line);
+ border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 15px 40px #0003}
+.section-title{font-size:18px;font-weight:800;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.mode{background:#0c1422;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;color:white}
+.mode:hover,.mode.selected{border-color:var(--gold);background:#252237}
+.mode strong{display:block;font-size:17px;margin-bottom:7px}
+.mode small{color:var(--muted);line-height:1.5}
+.field{width:100%;background:#080f1c;color:white;border:1px solid var(--line);
+ border-radius:10px;padding:13px;margin:7px 0 13px;outline:none}
+.field:focus{border-color:var(--gold)}
+.btn{padding:13px 18px;border-radius:10px;font-weight:800;transition:.15s}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:var(--gold);color:#17120a}
+.secondary{background:#24324a;color:white;border:1px solid #354765}
+.green{background:var(--green);color:#062016}
+.danger{background:#452132;color:#ff9cac}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+.info{font-size:13px;color:var(--muted);line-height:1.6}
+#message{padding:12px 15px;border-radius:10px;background:#17243a;color:#dbe7ff;margin:14px 0;display:none}
+#message.error{background:#3b1c2a;color:#ffb6c2}
+#message.success{background:#123328;color:#a6f5d4}
+.topstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#0a1220;border:1px solid var(--line);border-radius:12px;padding:13px}
+.stat small{color:var(--muted);display:block;margin-bottom:7px}
+.stat strong{font-size:21px}
+.auction-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.player-card{min-height:260px;background:radial-gradient(circle at 50% 20%,#35445d,#101827 65%);
+ border:1px solid #40506b;border-radius:18px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;padding:25px}
+.chess-piece{font-size:65px;color:var(--gold);line-height:1.2}
+.player-name{font-size:30px;font-weight:900;margin:12px 0 5px}
+.player-meta{color:var(--muted);font-size:13px}
+.price{font-size:32px;font-weight:900;color:var(--gold);margin:14px}
+.bid-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.bid-buttons button{padding:13px 5px;background:#263550;color:white;border-radius:9px;font-weight:800}
+.bid-buttons button:hover{background:#405477}
+.team{background:#0b1321;border:1px solid var(--line);border-radius:13px;padding:15px}
+.team h3{margin:0 0 10px}
+.team-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #26334a;font-size:13px}
+.team-row:last-child{border:0}
+.timer{font-size:36px;font-weight:900;color:var(--gold);text-align:center;margin:12px}
+.timer.urgent{color:var(--red)}
+.pill{font-size:11px;background:#25334b;color:#d8e5ff;padding:5px 9px;border-radius:30px}
+#roomCode{font-size:25px;font-weight:900;letter-spacing:5px;color:var(--gold)}
+footer{text-align:center;color:#64748b;font-size:12px;padding:35px}
+@media(max-width:750px){.auction-layout{grid-template-columns:1fr}.topstats{grid-template-columns:1fr 1fr}header{padding:0 4%}.logo{font-size:17px}}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">♟ CHESS <span>AUCTION ARENA</span></div>
- <div class="headerRight">
-  <button class="dark" onclick="toggleSound()" id="soundBtn">🔊 SOUND ON</button>
-  <button class="dark" onclick="home()">HOME</button>
- </div>
+ <div class="status"><span class="dot"></span><span id="connection">Connecting...</span></div>
 </header>
 
 <main>
+ <section id="home">
+  <h1>Build Your <span class="gold">Dream Squad.</span></h1>
+  <p class="subtitle">The ultimate chess player auction. Outsmart the AI, challenge a friend and build your winning team.</p>
 
-<!-- HOME SCREEN -->
-<section class="screen active" id="homeScreen">
- <div class="hero">
-  <div class="heroIcon">♟</div>
-  <div class="eyebrow">THE ULTIMATE BLIND CHESS AUCTION</div>
-  <h1>CHESS <span>AUCTION</span><br>ARENA</h1>
-  <p class="muted">Build your dream chess team. Place secret bids.<br>Beat the AI. Become the auction champion.</p>
- </div>
-
- <h2 class="center">SELECT YOUR AUCTION</h2>
- <div class="modes">
-  <div class="mode">
-   <div class="big">5 vs 5</div>
-   <h2>Classic Auction</h2>
-   <p class="muted">10 players in the auction pool<br>50 CR starting budget<br>Build your squad of 5</p>
-   <button class="gold" onclick="chooseMode(5)">SELECT CLASSIC →</button>
+  <div class="panel">
+   <div class="section-title">01 / Choose your auction</div>
+   <div class="grid">
+    <button class="mode selected" data-mode="5" onclick="chooseMode(5,this)">
+     <strong>♟ 5v5 Classic</strong><small>10 players · 50 CR budget · Build a squad of 5</small>
+    </button>
+    <button class="mode" data-mode="11" onclick="chooseMode(11,this)">
+     <strong>♛ 11v11 Mega Auction</strong><small>22 players · 100 CR budget · Build a squad of 11</small>
+    </button>
+   </div>
+   <div style="margin-top:18px">
+    <label class="info">PLAYER EDITION</label>
+    <select id="edition" class="field">
+     <option value="World Mix">World Mix</option>
+     <option value="Indian Stars">Indian Stars</option>
+     <option value="International">International</option>
+     <option value="Legends">Legends</option>
+     <option value="Marquee">Marquee</option>
+    </select>
+   </div>
+   <div>
+    <label class="info">AI DIFFICULTY (SOLO MODE)</label>
+    <select id="difficulty" class="field">
+     <option value="Easy">Easy</option>
+     <option value="Medium" selected>Medium</option>
+     <option value="Hard">Hard</option>
+    </select>
+   </div>
   </div>
-  <div class="mode">
-   <div class="big">11 vs 11</div>
-   <h2>Mega Auction</h2>
-   <p class="muted">22 players in the auction pool<br>100 CR starting budget<br>Build your squad of 11</p>
-   <button class="gold" onclick="chooseMode(11)">SELECT MEGA →</button>
-  </div>
- </div>
 
- <div class="panel settings" id="settingsPanel" style="display:none">
-  <h2 class="sectionTitle">⚙️ AUCTION SETTINGS</h2>
-  <div class="field">
-   <label>AUCTION EDITION</label>
-   <select id="edition">
-    <option value="open">World Mix Edition</option>
-    <option value="india">Indian Stars Edition</option>
-    <option value="international">International Edition</option>
-    <option value="legends">Legends Edition</option>
-    <option value="marquee">Marquee Players Edition</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>AI DIFFICULTY</label>
-   <select id="difficulty">
-    <option value="easy">Easy</option>
-    <option value="medium" selected>Medium</option>
-    <option value="hard">Hard</option>
-   </select>
-  </div>
-  <div class="startRow">
-   <button class="gold" onclick="startAuction()">START AUCTION ♟</button>
-   <button class="dark" onclick="cancelSettings()">BACK</button>
-  </div>
-  <p class="muted">Your bids are hidden until the AI has submitted its bid.</p>
- </div>
-
- <div class="featureGrid">
-  <div class="feature">🔒<b>Blind Bidding</b><small>Secret bids revealed together</small></div>
-  <div class="feature">🤖<b>Smart AI</b><small>Three difficulty levels</small></div>
-  <div class="feature">🏆<b>Team Scoring</b><small>Final score out of 100</small></div>
- </div>
-</section>
-
-<!-- GAME SCREEN -->
-<section class="screen" id="gameScreen">
- <div class="stats">
-  <div class="stat"><small>YOUR PURSE</small><strong id="myBudget">50 CR</strong></div>
-  <div class="stat"><small>AI PURSE</small><strong id="aiBudget">50 CR</strong></div>
-  <div class="stat"><small>PLAYERS SOLD</small><strong id="sold">0</strong></div>
-  <div class="stat"><small>PLAYERS LEFT</small><strong id="left">10</strong></div>
- </div>
-
- <div class="panel">
-  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-   <b id="editionName">WORLD MIX EDITION</b>
-   <span class="tag" id="roundName">MAIN AUCTION</span>
-  </div>
-  <div class="bar"><div id="progress"></div></div>
- </div>
-
- <div class="gameGrid">
-  <section>
+  <div class="grid">
    <div class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-     <h2 class="sectionTitle">♟ PLAYER ON AUCTION</h2>
-     <span class="tag" id="playerNumber">1 OF 10</span>
-    </div>
-    <div class="player">
-     <div class="playerIcon" id="playerIcon">♔</div>
-     <div class="playerName" id="playerName">Magnus Carlsen</div>
-     <div class="playerInfo" id="playerInfo">Norway • Grandmaster</div>
-     <div class="rating" id="rating">ELO RATING: 2840</div>
-     <div class="tag" id="category">INTERNATIONAL</div>
-     <div class="basePrice">BASE PRICE</div>
-     <div class="price" id="basePrice">3 CR</div>
+    <div class="section-title">⚔ Play against AI</div>
+    <p class="info">Play a complete auction against the computer. No account required.</p>
+    <button class="btn primary" onclick="startSolo()">Start Solo Auction →</button>
+   </div>
+   <div class="panel">
+    <div class="section-title">🌐 Multiplayer Auction</div>
+    <p class="info">Create a private room or join a friend's auction using a room code.</p>
+    <button class="btn green" onclick="createRoom()">Create Room</button>
+    <input id="joinCode" class="field" maxlength="6" placeholder="Enter 6-character room code">
+    <button class="btn secondary" onclick="joinRoom()">Join Room</button>
+   </div>
+  </div>
+  <div id="message"></div>
+ </section>
 
-     <div class="panel" style="max-width:390px;margin:20px auto">
-      <div style="font-weight:bold;color:var(--gold)">🔒 YOUR SECRET BID</div>
-      <p class="muted">Choose your bid. The AI cannot see it.</p>
-      <div class="bidInput">
-       <input type="number" id="bidAmount" min="1" step=".5" value="3">
-      </div>
-      <div class="bidChoices">
-       <button class="dark" onclick="quickBid(1)">BASE</button>
-       <button class="dark" onclick="quickBid(2)">2 CR</button>
-       <button class="dark" onclick="quickBid(3)">3 CR</button>
-       <button class="dark" onclick="quickBid(5)">5 CR</button>
-      </div>
-      <button class="gold submit" id="submitBtn" onclick="submitBid()">🔒 LE LO!</button>
-      <div class="hiddenStatus" id="bidStatus">Your bid has not been submitted.</div>
+ <section id="lobby" class="hidden">
+  <div class="panel">
+   <span class="pill">MULTIPLAYER ROOM</span>
+   <h2>Room Code</h2>
+   <div id="roomCode">------</div>
+   <p class="info">Share this code with your opponent. Both players can join without a visible sign-in.</p>
+   <div id="lobbyPlayers" class="team-row"></div>
+   <div class="actions" style="margin-top:18px">
+    <button class="btn primary" id="startRoomBtn" onclick="startMultiplayer()" disabled>Start Auction</button>
+    <button class="btn secondary" onclick="copyRoomCode()">Copy Room Code</button>
+    <button class="btn danger" onclick="leaveRoom()">Leave Room</button>
+   </div>
+   <p class="info" id="lobbyHint">Waiting for another player...</p>
+  </div>
+ </section>
+
+ <section id="game" class="hidden">
+  <div class="topstats">
+   <div class="stat"><small>YOUR PURSE</small><strong id="myBudget">50 CR</strong></div>
+   <div class="stat"><small>OPPONENT PURSE</small><strong id="oppBudget">50 CR</strong></div>
+   <div class="stat"><small>PLAYER</small><strong id="roundNumber">1 / 10</strong></div>
+  </div>
+  <div class="panel">
+   <div class="actions" style="justify-content:space-between;align-items:center">
+    <span class="pill" id="gameMode">5v5 CLASSIC</span>
+    <span class="info" id="gameEdition">WORLD MIX</span>
+   </div>
+   <div class="auction-layout" style="margin-top:18px">
+    <div>
+     <div class="player-card">
+      <div class="chess-piece" id="piece">♟</div>
+      <div class="player-name" id="playerName">Player</div>
+      <div class="player-meta" id="playerMeta">Country · Rating</div>
+      <div class="price" id="currentPrice">Base: 1 CR</div>
+      <span class="pill" id="bidStatus">BIDDING OPEN</span>
      </div>
-     <div class="muted">AI level: <b id="aiLevel">MEDIUM</b></div>
+     <div class="timer" id="timer">15</div>
+     <p class="info" style="text-align:center">Time remaining to place your bid</p>
+     <div class="bid-buttons">
+      <button onclick="placeBid(0.5)">+0.5 CR</button>
+      <button onclick="placeBid(1)">+1 CR</button>
+      <button onclick="placeBid(2)">+2 CR</button>
+     </div>
+     <div class="actions">
+      <button class="btn primary" style="flex:1" onclick="placeBid(0)">BID NOW</button>
+      <button class="btn secondary" onclick="playSound('click')">🔊 Sound</button>
+     </div>
+     <p class="info" id="bidInfo">Your bid must fit within your remaining purse.</p>
     </div>
-   </div>
-
-   <div class="panel">
-    <h3 class="sectionTitle">📋 UPCOMING PLAYERS</h3>
-    <div class="queue" id="queue"></div>
-   </div>
-
-   <div class="panel">
-    <h3 class="sectionTitle">📢 AUCTION COMMENTARY</h3>
-    <div class="log" id="log">
-     <div>Welcome to the auction!</div>
-    </div>
-   </div>
-  </section>
-
-  <aside>
-   <div class="panel">
-    <h3 class="sectionTitle">🏆 YOUR TEAM VS AI TEAM</h3>
-    <div class="teamGrid">
+    <div>
      <div class="team">
-      <h3>👑 YOUR TEAM</h3>
-      <div class="teamMoney" id="myMoney">50 CR LEFT</div>
-      <ul id="myTeam"><li>No players yet</li></ul>
+      <h3>🏆 Your Team <span class="gold" id="myTeamCount">0/5</span></h3>
+      <div class="info" id="myTeam"></div>
      </div>
-     <div class="team">
-      <h3>🤖 AI TEAM</h3>
-      <div class="teamMoney" id="aiMoney">50 CR LEFT</div>
-      <ul id="aiTeam"><li>No players yet</li></ul>
+     <div class="team" style="margin-top:14px">
+      <h3>🤖 Opponent Team <span class="gold" id="oppTeamCount">0/5</span></h3>
+      <div class="info" id="oppTeam"></div>
+     </div>
+     <div class="panel" style="padding:14px;margin-top:14px">
+      <div class="section-title">Latest auction activity</div>
+      <div class="info" id="activity">Auction is ready.</div>
      </div>
     </div>
    </div>
-
-   <div class="panel">
-    <h3 class="sectionTitle">📊 AUCTION DETAILS</h3>
-    <p class="muted" id="details">Classic Auction</p>
-    <p class="muted">Both bids are revealed after submission. The highest bid wins the player. Equal bids result in an unsold player.</p>
-    <button class="red" style="width:100%" onclick="leaveGame()">EXIT GAME</button>
+   <div class="actions">
+    <button class="btn danger" onclick="leaveRoom()">Exit Auction</button>
    </div>
-  </aside>
- </div>
-</section>
-
-<!-- RESULT SCREEN -->
-<section class="screen" id="resultScreen">
- <div class="hero">
-  <div style="font-size:65px">🏆</div>
-  <div class="eyebrow">FINAL AUCTION RESULTS</div>
-  <h1 id="winnerTitle">RESULTS</h1>
-  <p class="muted">Your team has completed the auction.</p>
- </div>
-
- <div class="resultGrid">
-  <div class="resultCard">
-   <h2>👑 YOUR TEAM</h2>
-   <div class="score" id="myScore">0/100</div>
-   <p class="muted" id="myResult"></p>
   </div>
-  <div class="resultCard">
-   <h2>🤖 AI TEAM</h2>
-   <div class="score" id="aiScore">0/100</div>
-   <p class="muted" id="aiResult"></p>
+ </section>
+
+ <section id="result" class="hidden">
+  <div class="panel" style="text-align:center">
+   <div style="font-size:55px">🏆</div>
+   <h1 id="resultTitle">Auction Complete!</h1>
+   <p class="subtitle" id="resultText"></p>
+   <div class="grid">
+    <div class="team"><h3>Your final squad</h3><div id="finalMyTeam"></div></div>
+    <div class="team"><h3>Opponent final squad</h3><div id="finalOppTeam"></div></div>
+   </div>
+   <button class="btn primary" onclick="backHome()" style="margin-top:20px">Back to Home</button>
   </div>
- </div>
-
- <div class="panel" style="margin-top:20px">
-  <h2 class="sectionTitle">YOUR FINAL SQUAD</h2>
-  <div class="queue" id="finalTeam"></div>
- </div>
- <div class="center">
-  <button class="gold" onclick="home()">PLAY AGAIN</button>
- </div>
-</section>
-
+ </section>
 </main>
-<footer>CHESS AUCTION ARENA • THINK SMART • BID SMART • WIN BIG</footer>
+<footer>CHESS AUCTION ARENA · STRATEGY MEETS AUCTION</footer>
 
-<div class="overlay" id="modal">
- <div class="modal">
-  <div style="font-size:55px" id="modalIcon">🔒</div>
-  <h2 id="modalTitle">BIDS REVEALED</h2>
-  <p id="modalText"></p>
-  <button class="gold" onclick="continueGame()">CONTINUE →</button>
- </div>
-</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-<script>
-const database=[
-["Magnus Carlsen","Norway",2840,"♔","international",3.5,true],
-["Gukesh Dommaraju","India",2750,"♚","india",3,true],
-["Hikaru Nakamura","USA",2800,"♞","international",3,true],
-["Javokhir Sindarov","Uzbekistan",2700,"♜","international",2.5,false],
-["Fabiano Caruana","USA",2780,"♝","international",3,true],
-["Arjun Erigaisi","India",2770,"♛","india",3,true],
-["Alireza Firouzja","France",2760,"♞","international",2.5,true],
-["R Praggnanandhaa","India",2750,"♟","india",2.5,true],
-["Nodirbek Abdusattorov","Uzbekistan",2750,"♜","international",2.5,false],
-["Vidit Gujrathi","India",2700,"♝","india",2,true],
-["Levon Aronian","USA",2730,"♔","legends",2.5,true],
-["Wesley So","USA",2740,"♚","international",2.5,false],
-["Anish Giri","Netherlands",2730,"♞","international",2,true],
-["Wei Yi","China",2750,"♜","international",2.5,false],
-["Maxime Vachier-Lagrave","France",2730,"♝","international",2,true],
-["Nihal Sarin","India",2690,"♛","india",2,false],
-["R Vaishali","India",2470,"♟","india",1.5,false],
-["Pentala Harikrishna","India",2660,"♞","india",1.5,false],
-["Raunak Sadhwani","India",2630,"♜","india",1.5,false],
-["Hans Niemann","USA",2700,"♝","international",2,false],
-["Parham Maghsoodloo","Iran",2700,"♛","international",2,false],
-["Aravindh Chithambaram","India",2700,"♔","india",2,false],
-["Ding Liren","China",2760,"♚","legends",3,true],
-["Viswanathan Anand","India",2750,"♞","legends",3,true],
-["Vladimir Kramnik","Russia",2720,"♜","legends",2.5,true],
-["Garry Kasparov","Russia",2810,"♝","legends",4,true],
-["Judit Polgar","Hungary",2675,"♛","legends",2.5,true],
-["Boris Gelfand","Israel",2680,"♟","legends",2,false],
-["Shakhriyar Mamedyarov","Azerbaijan",2740,"♞","international",2.5,false],
-["Jan-Krzysztof Duda","Poland",2720,"♜","international",2,false],
-["Rameshbabu Praggnanandhaa","India",2750,"♝","india",2.5,false],
-["Dommaraju Gukesh","India",2750,"♛","india",2.5,false]
-].map((x,i)=>({
- name:x[0],country:x[1],rating:x[2],icon:x[3],
- category:x[4],base:x[5],marquee:x[6],id:i
-}));
+const firebaseConfig = {
+ apiKey:"AIzaSyBJ7pMBCAUnEsQo-30PVFCbgr1yokBxy1w",
+ authDomain:"chess-auction.firebaseapp.com",
+ projectId:"chess-auction",
+ storageBucket:"chess-auction.firebasestorage.app",
+ messagingSenderId:"234211374857",
+ appId:"1:234211374857:web:f1c5a0b5c6836aff5745d8",
+ measurementId:"G-B2GQZMC229"
+};
 
-let mode=5,budget=50,myBudget=50,aiBudget=50;
-let edition="open",difficulty="medium";
-let pool=[],unsold=[],myTeam=[],aiTeam=[];
-let index=0,round=1,submitted=false,locked=false,finished=false;
-let userBid=0,aiBid=0,sound=true,audio=null;
-let pendingResult=null;
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-function screen(id){
- document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+let uid=null,mode=5,roomId=null,roomCode=null,roomData=null;
+let unsubscribe=null,isSolo=false,soloTimer=null,soloAI=null;
+let lastHandledRound=-1,advanceBusy=false;
+const $=id=>document.getElementById(id);
+
+const players=[
+ {name:"Magnus Carlsen",country:"Norway",rating:2830,base:8,edition:"World Mix",piece:"♛",marquee:true},
+ {name:"Hikaru Nakamura",country:"USA",rating:2800,base:7,edition:"World Mix",piece:"♞",marquee:true},
+ {name:"Fabiano Caruana",country:"USA",rating:2780,base:6,edition:"International",piece:"♜",marquee:true},
+ {name:"Arjun Erigaisi",country:"India",rating:2770,base:6,edition:"Indian Stars",piece:"♝",marquee:true},
+ {name:"D Gukesh",country:"India",rating:2760,base:6,edition:"Indian Stars",piece:"♛",marquee:true},
+ {name:"Nodirbek Abdusattorov",country:"Uzbekistan",rating:2760,base:6,edition:"International",piece:"♞",marquee:true},
+ {name:"Praggnanandhaa",country:"India",rating:2750,base:5,edition:"Indian Stars",piece:"♜",marquee:true},
+ {name:"Alireza Firouzja",country:"France",rating:2750,base:6,edition:"International",piece:"♝",marquee:true},
+ {name:"Anish Giri",country:"Netherlands",rating:2740,base:5,edition:"International",piece:"♛"},
+ {name:"Wesley So",country:"USA",rating:2730,base:5,edition:"International",piece:"♞"},
+ {name:"Viswanathan Anand",country:"India",rating:2750,base:7,edition:"Legends",piece:"♜",marquee:true},
+ {name:"Garry Kasparov",country:"Russia",rating:2812,base:9,edition:"Legends",piece:"♛",marquee:true},
+ {name:"Viswanathan Anand",country:"India",rating:2750,base:7,edition:"Indian Stars",piece:"♜"},
+ {name:"R Praggnanandhaa",country:"India",rating:2750,base:5,edition:"Indian Stars",piece:"♝"},
+ {name:"Vidit Gujrathi",country:"India",rating:2710,base:4,edition:"Indian Stars",piece:"♞"},
+ {name:"Nihal Sarin",country:"India",rating:2690,base:4,edition:"Indian Stars",piece:"♜"},
+ {name:"Pentala Harikrishna",country:"India",rating:2670,base:3,edition:"Indian Stars",piece:"♝"},
+ {name:"Vladimir Kramnik",country:"Russia",rating:2750,base:7,edition:"Legends",piece:"♛"},
+ {name:"Bobby Fischer",country:"USA",rating:2785,base:9,edition:"Legends",piece:"♞",marquee:true},
+ {name:"Mikhail Tal",country:"Latvia",rating:2700,base:7,edition:"Legends",piece:"♜"},
+ {name:"Ding Liren",country:"China",rating:2760,base:5,edition:"International",piece:"♝"},
+ {name:"Ian Nepomniachtchi",country:"Russia",rating:2750,base:5,edition:"International",piece:"♛"},
+ {name:"Maxime Vachier-Lagrave",country:"France",rating:2730,base:4,edition:"International",piece:"♞"},
+ {name:"Shakhriyar Mamedyarov",country:"Azerbaijan",rating:2720,base:4,edition:"International",piece:"♜"},
+ {name:"Rameshbabu Vaishali",country:"India",rating:2470,base:3,edition:"Indian Stars",piece:"♝"},
+ {name:"Koneru Humpy",country:"India",rating:2550,base:4,edition:"Indian Stars",piece:"♛"},
+ {name:"Hou Yifan",country:"China",rating:2630,base:5,edition:"International",piece:"♞"},
+ {name:"Judit Polgar",country:"Hungary",rating:2735,base:7,edition:"Legends",piece:"♜"},
+ {name:"Levon Aronian",country:"USA",rating:2720,base:4,edition:"International",piece:"♝"},
+ {name:"Javokhir Sindarov",country:"Uzbekistan",rating:2700,base:4,edition:"International",piece:"♛"},
+ {name:"Richard Rapport",country:"Hungary",rating:2700,base:4,edition:"International",piece:"♞"},
+ {name:"Parham Maghsoodloo",country:"Iran",rating:2680,base:3,edition:"International",piece:"♜"}
+];
+
+function showMessage(text,type=""){
+ const box=$("message");box.textContent=text;box.className=type;box.style.display="block";
 }
-function log(msg,important=false){
- const box=document.getElementById("log");
- const d=document.createElement("div");
- d.textContent=msg;
- if(important)d.className="important";
- box.prepend(d);
+function hideMessage(){$("message").style.display="none"}
+function showSection(id){
+ ["home","lobby","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
 }
-function initAudio(){
- if(!audio){
-  const A=window.AudioContext||window.webkitAudioContext;
-  if(A)audio=new A();
+function announce(text){$("activity").textContent=text}
+function sound(freq=500,duration=.12){
+ try{
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=freq;
+  gain.gain.value=.07;osc.start();gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
+  osc.stop(ctx.currentTime+duration);
+ }catch(e){}
+}
+window.playSound=()=>sound(650,.1);
+
+onAuthStateChanged(auth,user=>{
+ if(user){uid=user.uid;$("connection").textContent="Firebase connected";}
+});
+try{
+ await signInAnonymously(auth);
+}catch(e){
+ $("connection").textContent="Connection issue";
+ showMessage("Firebase authentication failed: "+e.message,"error");
+}
+
+window.chooseMode=(n,el)=>{
+ mode=n;document.querySelectorAll(".mode").forEach(x=>x.classList.remove("selected"));
+ el.classList.add("selected");
+};
+
+function makePool(edition,count){
+ let pool=players.filter(p=>edition==="World Mix" || p.edition===edition || (edition==="Marquee"&&p.marquee));
+ if(pool.length<count)pool=players.slice();
+ pool=pool.slice().sort(()=>Math.random()-.5);
+ return pool.slice(0,count).map((p,i)=>({...p,id:"p"+i}));
+}
+function newRoomData(host,guest,chosenMode,edition,pool){
+ return {
+  status:"lobby",host,players:[host,guest].filter(Boolean),
+  mode:chosenMode,edition,budget:chosenMode===5?50:100,
+  maxSquad:chosenMode,gamePlayers:pool,playerIndex:0,
+  currentBid:0,currentBidder:null,endsAt:0,
+  budgets:[chosenMode===5?50:100,chosenMode===5?50:100],
+  squads:[[],[]],activity:"Waiting for auction to start.",
+  createdAt:Date.now()
+ };
+}
+function makeCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function cleanRoom(){if(unsubscribe){unsubscribe();unsubscribe=null;}roomId=null;roomCode=null;roomData=null;isSolo=false;clearInterval(soloTimer);}
+
+window.createRoom=async()=>{
+ hideMessage();if(!uid)return showMessage("Connecting to Firebase. Please try again in a moment.","error");
+ try{
+  mode=Number(document.querySelector(".mode.selected").dataset.mode);
+  const edition=$("edition").value;
+  const pool=makePool(edition,mode*2);
+  let code=makeCode(),ref=doc(db,"rooms",code);
+  await setDoc(ref,newRoomData({uid,name:"Player 1"},null,mode,edition,pool));
+  roomId=code;roomCode=code;isSolo=false;listenRoom();
+  showSection("lobby");
+ }catch(e){showMessage("Could not create room: "+e.message,"error")}
+};
+
+window.joinRoom=async()=>{
+ hideMessage();if(!uid)return showMessage("Connecting to Firebase. Try again shortly.","error");
+ const code=$("joinCode").value.trim().toUpperCase();
+ if(code.length!==6)return showMessage("Enter a valid 6-character room code.","error");
+ try{
+  const ref=doc(db,"rooms",code),snap=await getDoc(ref);
+  if(!snap.exists())return showMessage("Room not found. Check the code.","error");
+  const data=snap.data();
+  if(data.status!=="lobby"||data.players.length>=2)return showMessage("This room is already full or the auction has started.","error");
+  await runTransaction(db,async tx=>{
+   const fresh=await tx.get(ref);if(!fresh.exists())throw Error("Room not found");
+   const d=fresh.data();
+   if(d.status!=="lobby"||d.players.length>=2)throw Error("Room is no longer available");
+   tx.update(ref,{players:[...d.players,{uid,name:"Player 2"}]});
+  });
+  roomId=code;roomCode=code;isSolo=false;listenRoom();showSection("lobby");
+ }catch(e){showMessage("Could not join room: "+e.message,"error")}
+};
+
+function listenRoom(){
+ if(unsubscribe)unsubscribe();
+ unsubscribe=onSnapshot(doc(db,"rooms",roomId),snap=>{
+  if(!snap.exists()){showMessage("This room no longer exists.","error");backHome();return;}
+  roomData=snap.data();
+  if(roomData.status==="lobby"){showSection("lobby");renderLobby();}
+  else if(roomData.status==="live"){showSection("game");renderGame();}
+  else if(roomData.status==="finished"){showResult();}
+ });
+}
+function renderLobby(){
+ $("roomCode").textContent=roomCode;
+ $("lobbyPlayers").innerHTML=roomData.players.map((p,i)=>`<span>${i===0?"♔":"♚"} ${safe(p.name)} ${p.uid===uid?"(You)":""}</span>`).join("  ·  ");
+ const isHost=roomData.host.uid===uid;
+ $("startRoomBtn").disabled=!isHost||roomData.players.length<2;
+ $("startRoomBtn").textContent=isHost?"Start Auction":"Waiting for host";
+ $("lobbyHint").textContent=roomData.players.length<2?"Waiting for another player to join...":isHost?"Both players are ready. Start when you want.":"Opponent joined. Waiting for host to start.";
+}
+window.copyRoomCode=async()=>{try{await navigator.clipboard.writeText(roomCode);$("lobbyHint").textContent="Room code copied!";}catch(e){}};
+
+window.startMultiplayer=async()=>{
+ if(!roomData||roomData.host.uid!==uid||roomData.players.length<2)return;
+ try{
+  await updateDoc(doc(db,"rooms",roomId),{
+   status:"live",playerIndex:0,currentBid:0,currentBidder:null,
+   endsAt:Date.now()+15000,activity:"Auction started!"
+  });sound(700,.2);
+ }catch(e){showMessage(e.message,"error")}
+};
+
+function myIndex(){return roomData.players.findIndex(p=>p.uid===uid)}
+function renderGame(){
+ if(!roomData)return;
+ const d=roomData,me=myIndex(),opp=me===0?1:0;
+ const player=d.gamePlayers[d.playerIndex];
+ if(!player)return;
+ $("myBudget").textContent=d.budgets[me].toFixed(1)+" CR";
+ $("oppBudget").textContent=d.budgets[opp].toFixed(1)+" CR";
+ $("roundNumber").textContent=(d.playerIndex+1)+" / "+d.gamePlayers.length;
+ $("gameMode").textContent=d.mode+"v"+d.mode+" "+(d.mode===5?"CLASSIC":"MEGA AUCTION");
+ $("gameEdition").textContent=d.edition.toUpperCase();
+ $("piece").textContent=player.piece||"♟";
+ $("playerName").textContent=player.name;
+ $("playerMeta").textContent=player.country+" · Game rating "+player.rating;
+ $("currentPrice").textContent=d.currentBid>0?"Current bid: "+d.currentBid.toFixed(1)+" CR":"Base price: "+player.base+" CR";
+ const bidder=d.players.find(p=>p.uid===d.currentBidder);
+ $("bidStatus").textContent=bidder?(bidder.uid===uid?"YOU ARE LEADING":"OPPONENT IS LEADING"):"BIDDING OPEN";
+ $("myTeamCount").textContent=d.squads[me].length+"/"+d.maxSquad;
+ $("oppTeamCount").textContent=d.squads[opp].length+"/"+d.maxSquad;
+ $("myTeam").innerHTML=teamHTML(d.squads[me]);
+ $("oppTeam").innerHTML=teamHTML(d.squads[opp]);
+ $("bidInfo").textContent=d.currentBidder===uid?"Your bid is leading. Wait for the auction to close.":"Your bid must be higher than the current bid and fit your remaining purse.";
+ announce(d.activity||"Bidding is open.");
+ const canBid=d.status==="live"&&Date.now()<d.endsAt&&d.squads[me].length<d.maxSquad&&d.budgets[me]>=player.base;
+ document.querySelectorAll(".bid-buttons button").forEach(b=>b.disabled=!canBid);
+}
+function teamHTML(team){
+ if(!team.length)return "<p>No players bought yet.</p>";
+ return team.map(p=>`<div class="team-row"><span>${safe(p.name)}</span><b>${p.price.toFixed(1)} CR</b></div>`).join("");
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+window.placeBid=async(step)=>{
+ if(!roomData||roomData.status!=="live")return;
+ const ref=doc(db,"rooms",roomId);
+ try{
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);if(!snap.exists())throw Error("Room closed");
+   const d=snap.data(),me=d.players.findIndex(p=>p.uid===uid);
+   if(me<0||Date.now()>d.endsAt)throw Error("Bidding time has ended");
+   const player=d.gamePlayers[d.playerIndex];
+   if(d.squads[me].length>=d.maxSquad)throw Error("Your squad is full");
+   const amount=step===0?Math.max(player.base,d.currentBid+0.5):Math.max(player.base,d.currentBid+step);
+   if(amount<=d.currentBid&&d.currentBidder)throw Error("Bid must be higher");
+   if(amount>d.budgets[me])throw Error("Not enough CR in your purse");
+   tx.update(ref,{currentBid:amount,currentBidder:uid,endsAt:Date.now()+12000,
+    activity:d.players[me].name+" bid "+amount.toFixed(1)+" CR"});
+  });
+  sound(600,.1);
+ }catch(e){$("bidInfo").textContent=e.message;sound(180,.15)}
+};
+
+async function advanceRoom(){
+ if(advanceBusy||!roomData||roomData.status!=="live"||roomData.host.uid!==uid)return;
+ advanceBusy=true;
+ try{
+  const ref=doc(db,"rooms",roomId);
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);if(!snap.exists())return;
+   const d=snap.data();if(d.status!=="live"||Date.now()<d.endsAt)return;
+   const idx=d.playerIndex,player=d.gamePlayers[idx];
+   let squads=d.squads.map(a=>[...a]),budgets=[...d.budgets];
+   let activity="No bids. "+player.name+" went unsold.";
+   if(d.currentBidder){
+    const winner=d.players.findIndex(p=>p.uid===d.currentBidder);
+    if(winner>=0&&budgets[winner]>=d.currentBid&&squads[winner].length<d.maxSquad){
+     squads[winner].push({...player,price:d.currentBid});
+     budgets[winner]=Number((budgets[winner]-d.currentBid).toFixed(1));
+     activity=d.players[winner].name+" won "+player.name+" for "+d.currentBid.toFixed(1)+" CR!";
+    }
+   }
+   const next=idx+1;
+   const full=squads[0].length>=d.maxSquad&&squads[1].length>=d.maxSquad;
+   const finished=next>=d.gamePlayers.length||full;
+   tx.update(ref,{
+    squads,budgets,playerIndex:next,currentBid:0,currentBidder:null,
+    endsAt:finished?0:Date.now()+15000,status:finished?"finished":"live",
+    activity:finished?"Auction completed!":activity
+   });
+  });
+  sound(800,.15);
+ }catch(e){console.error(e)}
+ finally{advanceBusy=false}
+}
+setInterval(()=>{
+ if(!roomData||roomData.status!=="live")return;
+ const remaining=Math.max(0,Math.ceil((roomData.endsAt-Date.now())/1000));
+ $("timer").textContent=remaining;
+ $("timer").classList.toggle("urgent",remaining<=5);
+ if(remaining<=0&&roomData.host?.uid===uid)advanceRoom();
+},300);
+
+window.startSolo=()=>{
+ mode=Number(document.querySelector(".mode.selected").dataset.mode);
+ const edition=$("edition").value,pool=makePool(edition,mode*2);
+ const difficulty=$("difficulty").value;
+ cleanRoom();isSolo=true;
+ const fakePlayers=[{uid:"you",name:"You"},{uid:"ai",name:"AI Opponent"}];
+ roomData={
+  status:"live",host:fakePlayers[0],players:fakePlayers,mode,edition,
+  budget:mode===5?50:100,maxSquad:mode,gamePlayers:pool,playerIndex:0,
+  currentBid:0,currentBidder:null,endsAt:Date.now()+15000,
+  budgets:[mode===5?50:100,mode===5?50:100],squads:[[],[]],activity:"Solo auction started!"
+ };
+ soloAI=difficulty;showSection("game");renderGame();runSoloClock();
+};
+function runSoloClock(){
+ clearInterval(soloTimer);
+ soloTimer=setInterval(()=>{
+  if(!isSolo||!roomData||roomData.status!=="live")return;
+  const left=Math.max(0,Math.ceil((roomData.endsAt-Date.now())/1000));
+  $("timer").textContent=left;$("timer").classList.toggle("urgent",left<=5);
+  if(left===0){advanceSolo();}
+ },300);
+}
+window.placeBid=async(step)=>{
+ if(isSolo)return soloBid(step);
+ if(!roomData||roomData.status!=="live")return;
+ const ref=doc(db,"rooms",roomId);
+ try{
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);if(!snap.exists())throw Error("Room closed");
+   const d=snap.data(),me=d.players.findIndex(p=>p.uid===uid);
+   if(me<0||Date.now()>d.endsAt)throw Error("Bidding time has ended");
+   const player=d.gamePlayers[d.playerIndex];
+   if(d.squads[me].length>=d.maxSquad)throw Error("Your squad is full");
+   const amount=step===0?Math.max(player.base,d.currentBid+0.5):Math.max(player.base,d.currentBid+step);
+   if(amount<=d.currentBid&&d.currentBidder)throw Error("Bid must be higher");
+   if(amount>d.budgets[me])throw Error("Not enough CR in your purse");
+   tx.update(ref,{currentBid:amount,currentBidder:uid,endsAt:Date.now()+12000,
+    activity:d.players[me].name+" bid "+amount.toFixed(1)+" CR"});
+  });
+  sound(600,.1);
+ }catch(e){$("bidInfo").textContent=e.message;sound(180,.15)}
+};
+function soloBid(step){
+ const d=roomData,player=d.gamePlayers[d.playerIndex];
+ if(Date.now()>d.endsAt)return;
+ const amount=step===0?Math.max(player.base,d.currentBid+.5):Math.max(player.base,d.currentBid+step);
+ if(amount>d.budgets[0])return $("bidInfo").textContent="Not enough CR!";
+ if(amount<=d.currentBid&&d.currentBidder)return;
+ d.currentBid=amount;d.currentBidder="you";d.endsAt=Date.now()+12000;
+ d.activity="You bid "+amount.toFixed(1)+" CR";renderGame();sound(600,.1);
+}
+function advanceSolo(){
+ const d=roomData;if(!d||d.status!=="live")return;
+ const player=d.gamePlayers[d.playerIndex];
+ if(d.currentBidder==="you"){
+  d.squads[0].push({...player,price:d.currentBid});d.budgets[0]-=d.currentBid;
+ }else if(d.currentBidder==="ai"){
+  d.squads[1].push({...player,price:d.currentBid});d.budgets[1]-=d.currentBid;
+ }else d.activity=player.name+" went unsold.";
+ const next=d.playerIndex+1;
+ if(next>=d.gamePlayers.length||d.squads[0].length>=d.maxSquad&&d.squads[1].length>=d.maxSquad){
+  d.status="finished";clearInterval(soloTimer);showResult();return;
  }
- if(audio&&audio.state==="suspended")audio.resume();
+ d.playerIndex=next;d.currentBid=0;d.currentBidder=null;d.endsAt=Date.now()+15000;
+ renderGame();
+ const nextPlayer=d.gamePlayers[next];
+ const chance=soloAI==="Easy"?.35:soloAI==="Medium"?.62:.82;
+ setTimeout(()=>{
+  if(!isSolo||!roomData||roomData.status!=="live"||roomData.playerIndex!==next)return;
+  const max=soloAI==="Easy"?nextPlayer.base+1:soloAI==="Medium"?nextPlayer.base+3:nextPlayer.base+5;
+  if(Math.random()<chance&&d.budgets[1]>=nextPlayer.base&&d.squads[1].length<d.maxSquad){
+   const bid=Math.min(d.budgets[1],Math.max(nextPlayer.base,d.currentBid+.5+Math.random()*2));
+   if(bid<=max){d.currentBid=Number(bid.toFixed(1));d.currentBidder="ai";d.endsAt=Date.now()+12000;d.activity="AI bid "+d.currentBid.toFixed(1)+" CR";renderGame();sound(450,.12);}
+  }
+ },1800);
 }
-function tone(freq,duration=.15,type="sine",volume=.06){
- if(!sound)return;
- initAudio();if(!audio)return;
- const o=audio.createOscillator(),g=audio.createGain();
- o.type=type;o.frequency.value=freq;
- g.gain.setValueAtTime(volume,audio.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
- o.connect(g);g.connect(audio.destination);
- o.start();o.stop(audio.currentTime+duration);
+function showResult(){
+ if(!roomData)return;
+ const d=roomData,me=isSolo?0:Math.max(0,myIndex()),opp=me===0?1:0;
+ const myScore=d.squads[me].reduce((a,p)=>a+p.rating,0);
+ const oppScore=d.squads[opp].reduce((a,p)=>a+p.rating,0);
+ $("resultTitle").textContent=myScore>oppScore?"🏆 You Won!":myScore<oppScore?"Auction Complete!":"It's a Draw!";
+ $("resultText").textContent="Your squad rating: "+myScore+" · Opponent rating: "+oppScore;
+ $("finalMyTeam").innerHTML=teamHTML(d.squads[me]);
+ $("finalOppTeam").innerHTML=teamHTML(d.squads[opp]);
+ showSection("result");sound(900,.3);
 }
-function fx(type){
- if(!sound)return;
- if(type==="submit"){tone(650,.12);setTimeout(()=>tone(850,.15),100)}
- if(type==="reveal"){[523,659,784].forEach((n,i)=>setTimeout(()=>tone(n,.25),i*150))}
- if(type==="win"){[523,659,784,1047].forEach((n,i)=>setTimeout(()=>tone(n,.3),i*160))}
- if(type==="error")tone(180,.2,"square");
-}
-function speak(text){
- if(!sound||!window.speechSynthesis)return;
- window.speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);
- u.rate=.94;u.pitch=1;u.volume=.85;
- window.speechSynthesis.speak(u);
-}
-function toggleSound(){
- sound=!sound;
- document.getElementById("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";
- if(sound){initAudio();fx("win")}
-}
-function chooseMode(n){
- mode=n;budget=n===5?50:100;
- document.getElementById("settingsPanel").style.display="block";
- document.getElementById("settingsPanel").scrollIntoView({behavior:"smooth"});
-}
-function cancelSettings(){
- document.getElementById("settingsPanel").style.display="none";
-}
-function getEditionPool(){
- let list=database.slice();
- if(edition==="india")list=list.filter(p=>p.category==="india");
- if(edition==="international")list=list.filter(p=>p.category==="international");
- if(edition==="legends")list=list.filter(p=>p.category==="legends");
- if(edition==="marquee")list=list.filter(p=>p.marquee);
- if(list.length<mode*2){
-  alert("This edition does not have enough players for this auction size. Please select World Mix Edition.");
-  return null;
- }
- return list.sort(()=>Math.random()-.5).slice(0,mode*2);
-}
-function startAuction(){
- initAudio();
- edition=document.getElementById("edition").value;
- difficulty=document.getElementById("difficulty").value;
- pool=getEditionPool();
- if(!pool)return;
- myBudget=budget;aiBudget=budget;
- myTeam=[];aiTeam=[];unsold=[];
- index=0;round=1;submitted=false;locked=false;finished=false;
- document.getElementById("log").innerHTML="";
- document.getElementById("editionName").textContent=document.getElementById("edition").selectedOptions[0].text.toUpperCase();
- document.getElementById("roundName").textContent="MAIN AUCTION";
- document.getElementById("aiLevel").textContent=difficulty.toUpperCase();
- document.getElementById("details").textContent=(mode===5?"Classic 5 vs 5":"Mega 11 vs 11")+" • "+difficulty+" AI";
- screen("gameScreen");
- fx("win");
- speak("Welcome to Chess Auction Arena. The blind auction begins now!");
- nextPlayer();
-}
-function current(){return pool[index]}
-function money(x){return Number(x.toFixed(1))+" CR"}
-function update(){
- if(!current()||finished)return;
- const p=current();
- document.getElementById("playerIcon").textContent=p.icon;
- document.getElementById("playerName").textContent=p.name;
- document.getElementById("playerInfo").textContent=p.country+" • Grandmaster";
- document.getElementById("rating").textContent="ELO RATING: "+p.rating;
- document.getElementById("category").textContent=p.category.toUpperCase();
- document.getElementById("basePrice").textContent=money(p.base);
- document.getElementById("playerNumber").textContent=(index+1)+" OF "+pool.length;
- document.getElementById("myBudget").textContent=money(myBudget);
- document.getElementById("aiBudget").textContent=money(aiBudget);
- document.getElementById("myMoney").textContent=money(myBudget)+" LEFT";
- document.getElementById("aiMoney").textContent=money(aiBudget)+" LEFT";
- document.getElementById("sold").textContent=myTeam.length+aiTeam.length;
- document.getElementById("left").textContent=pool.length-index;
- document.getElementById("progress").style.width=(index/pool.length*100)+"%";
- document.getElementById("myTeam").innerHTML=myTeam.length?myTeam.map(x=>`<li>${x.name}<br><span style="color:#efbd59">${money(x.price)}</span></li>`).join(""):"<li>No players yet</li>";
- document.getElementById("aiTeam").innerHTML=aiTeam.length?aiTeam.map(x=>`<li>${x.name}<br><span style="color:#efbd59">${money(x.price)}</span></li>`).join(""):"<li>No players yet</li>";
- document.getElementById("queue").innerHTML=pool.slice(index+1).map(x=>`<span>${x.icon} ${x.name}</span>`).join("")||"<span>End of round</span>";
- document.getElementById("bidAmount").min=p.base;
- document.getElementById("bidAmount").max=myBudget;
- document.getElementById("bidAmount").step=".5";
- document.getElementById("bidAmount").value=Math.min(myBudget,Math.max(p.base,Number(p.base.toFixed(1))));
- document.getElementById("bidStatus").textContent="Your bid has not been submitted.";
- document.getElementById("submitBtn").disabled=submitted||myTeam.length>=mode||myBudget<p.base;
-}
-function nextPlayer(){
- locked=false;
- if(myTeam.length>=mode&&aiTeam.length>=mode){finish();return}
- if(index>=pool.length){
-  if(round===1&&unsold.length){
-   round=2;pool=unsold;unsold=[];index=0;
-   document.getElementById("roundName").textContent="UNSOLD PLAYER ROUND";
-   log("Unsold players return for the second round!",true);
-  }else{finish();return}
- }
- if(myTeam.length>=mode){
-  // Your squad is complete; AI can continue acquiring players.
- }
- if(aiTeam.length>=mode&&myTeam.length>=mode){finish();return}
- submitted=false;userBid=0;aiBid=0;
- update();
- log("Now up for auction: "+current().name+" • Base "+money(current().base));
-}
-function quickBid(amount){
- if(submitted||locked)return;
- const p=current();
- const value=Math.max(p.base,amount);
- document.getElementById("bidAmount").value=value;
-}
-function submitBid(){
- if(submitted||locked||finished)return;
- initAudio();
- const amount=Number(document.getElementById("bidAmount").value);
- const p=current();
- if(!Number.isFinite(amount)||amount<p.base||amount>myBudget||amount<=0){
-  alert("Enter a valid bid between the base price and your remaining budget.");
-  fx("error");return;
- }
- if(myTeam.length>=mode){
-  alert("Your squad is complete!");
-  return;
- }
- userBid=Number(amount.toFixed(1));
- submitted=true;
- document.getElementById("submitBtn").disabled=true;
- document.getElementById("bidStatus").textContent="🔒 Your bid is locked! Waiting for AI...";
- fx("submit");
- log("🔒 Your secret bid has been submitted.");
- speak("Your bid is locked. Waiting for the computer.");
- setTimeout(revealBids,1000);
-}
-function calculateAIBid(p){
- if(aiTeam.length>=mode||aiBudget<p.base)return 0;
- const rating=Math.max(0.4,Math.min(1.3,(p.rating-2400)/400));
- const factor=difficulty==="easy"?.55:difficulty==="hard"?1.05:.8;
- const desired=p.base*(1.3+rating*factor*1.7);
- const reserve=(mode-aiTeam.length-1)*1;
- const maximum=Math.max(p.base,aiBudget-reserve);
- if(Math.random()>(difficulty==="easy"?.58:difficulty==="hard"?.9:.76))return 0;
- const amount=Math.min(maximum,desired*(.75+Math.random()*.5));
- return amount>=p.base?Number(Math.min(aiBudget,Math.max(p.base,Math.round(amount*2)/2)).toFixed(1)):0;
-}
-function revealBids(){
- if(locked||finished)return;
- locked=true;
- aiBid=calculateAIBid(current());
- fx("reveal");
- const p=current();
- document.getElementById("bidStatus").textContent="🔓 BIDS REVEALED!";
- let title="UNSOLD!",icon="📋",message="";
- if(userBid>aiBid){
-  myBudget=Number((myBudget-userBid).toFixed(1));
-  myTeam.push({...p,price:userBid});
-  title="SOLD TO YOUR TEAM!";
-  icon="👑";
-  message="Your bid: "+money(userBid)+"\nAI bid: "+(aiBid?money(aiBid):"No bid")+"\n"+p.name+" joins your team!";
-  log("🏆 YOU WIN! "+p.name+" for "+money(userBid),true);
-  speak("Sold to your team! "+p.name+" for "+money(userBid));
- }else if(aiBid>userBid){
-  aiBudget=Number((aiBudget-aiBid).toFixed(1));
-  aiTeam.push({...p,price:aiBid});
-  title="SOLD TO AI!";
-  icon="🤖";
-  message="Your bid: "+money(userBid)+"\nAI bid: "+money(aiBid)+"\n"+p.name+" joins the AI team!";
-  log("🤖 AI WINS! "+p.name+" for "+money(aiBid),true);
-  speak("The AI wins the bid for "+money(aiBid));
- }else{
-  unsold.push(p);
-  title="UNSOLD!";
-  icon="🔄";
-  message=userBid===0&&aiBid===0?"Neither team placed a bid.": "Both teams submitted the same bid. The player remains unsold.";
-  log("📋 "+p.name+" goes unsold!",true);
-  speak("The player is unsold.");
- }
- update();
- document.getElementById("modalIcon").textContent=icon;
- document.getElementById("modalTitle").textContent=title;
- document.getElementById("modalText").textContent=message;
- document.getElementById("modal").classList.add("show");
- if(userBid>aiBid)fx("win");
-}
-function continueGame(){
- document.getElementById("modal").classList.remove("show");
- index++;
- nextPlayer();
-}
-function teamScore(team){
- if(!team.length)return 0;
- const average=team.reduce((s,p)=>s+p.rating,0)/team.length;
- const quality=Math.max(0,Math.min(100,50+(average-2500)*.15));
- const completion=team.length/mode;
- const value=Math.round(quality*completion);
- return Math.min(100,value);
-}
-function finish(){
- finished=true;
- const a=teamScore(myTeam),b=teamScore(aiTeam);
- const winner=a>b?"YOUR TEAM WINS!":a<b?"AI TEAM WINS!":"IT'S A DRAW!";
- document.getElementById("winnerTitle").textContent=winner;
- document.getElementById("myScore").textContent=a+"/100";
- document.getElementById("aiScore").textContent=b+"/100";
- document.getElementById("myResult").textContent=myTeam.length+" players • "+money(budget-myBudget)+" spent";
- document.getElementById("aiResult").textContent=aiTeam.length+" players • "+money(budget-aiBudget)+" spent";
- document.getElementById("finalTeam").innerHTML=myTeam.map(p=>`<span>${p.icon} ${p.name} • ${money(p.price)}</span>`).join("")||"<span>No players purchased</span>";
- screen("resultScreen");
- fx("win");
- speak("Auction completed! "+winner);
-}
-function leaveGame(){
- if(confirm("Exit this auction? Your current game will end."))home();
-}
-function home(){
- document.getElementById("settingsPanel").style.display="none";
- document.getElementById("modal").classList.remove("show");
- if(window.speechSynthesis)window.speechSynthesis.cancel();
- screen("homeScreen");
-}
+window.leaveRoom=()=>{
+ cleanRoom();showSection("home");hideMessage();
+};
+window.backHome=()=>{cleanRoom();showSection("home");hideMessage()};
 </script>
 </body>
 </html>
